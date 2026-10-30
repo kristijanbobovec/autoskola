@@ -1,0 +1,1919 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "code": "A",
+      "name": "Motocikl"
+    },
+    {
+      "id": 2,
+      "code": "B",
+      "name": "Osobni automobil"
+    },
+    {
+      "id": 3,
+      "code": "C",
+      "name": "Teretni automobil"
+    },
+    {
+      "id": 4,
+      "code": "CE",
+      "name": "Teretni automobil s prikolicom"
+    },
+    {
+      "id": 5,
+      "code": "AM",
+      "name": "Moped"
+    }
+  ],
+  "instructors": [
+    {
+      "id": 1,
+      "firstName": "Petra",
+      "lastName": "Babić",
+      "email": "petra.babic@autoskola.hr",
+      "phone": "+385 95 439 5724",
+      "categoryId": 2
+    },
+    {
+      "id": 2,
+      "firstName": "Filip",
+      "lastName": "Knežević",
+      "email": "filip.knezevic@autoskola.hr",
+      "phone": "+385 99 929 5972",
+      "categoryId": 2
+    },
+    {
+      "id": 3,
+      "firstName": "Nika",
+      "lastName": "Tomić",
+      "email": "nika.tomic@autoskola.hr",
+      "phone": "+385 95 218 1393",
+      "categoryId": 2
+    },
+    {
+      "id": 4,
+      "firstName": "David",
+      "lastName": "Pavić",
+      "email": "david.pavic@autoskola.hr",
+      "phone": "+385 99 456 2755",
+      "categoryId": 2
+    },
+    {
+      "id": 5,
+      "firstName": "Paula",
+      "lastName": "Vidović",
+      "email": "paula.vidovic@autoskola.hr",
+      "phone": "+385 97 809 7237",
+      "categoryId": 1
+    },
+    {
+      "id": 6,
+      "firstName": "Toni",
+      "lastName": "Barišić",
+      "email": "toni.barisic@autoskola.hr",
+      "phone": "+385 97 539 6668",
+      "categoryId": 3
+    },
+    {
+      "id": 7,
+      "firstName": "Ana",
+      "lastName": "Babić",
+      "email": "ana.babic@autoskola.hr",
+      "phone": "+385 99 275 8866",
+      "categoryId": 4
+    },
+    {
+      "id": 8,
+      "firstName": "Matej",
+      "lastName": "Knežević",
+      "email": "matej.knezevic@autoskola.hr",
+      "phone": "+385 91 881 8264",
+      "categoryId": 5
+    }
+  ],
+  "candidates": [
+    {
+      "id": 1,
+      "firstName": "Ema",
+      "lastName": "Babić",
+      "candidateNumber": "AK-2026-001",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "1993-03-02",
+      "email": "ema.babic23@mail.hr",
+      "phone": "+385 98 875 3442",
+      "enrolledAt": "2026-05-15",
+      "theoryPassed": true
+    },
+    {
+      "id": 2,
+      "firstName": "Helena",
+      "lastName": "Marković",
+      "candidateNumber": "AK-2026-002",
+      "categoryId": 4,
+      "instructorId": 7,
+      "dateOfBirth": "1989-02-10",
+      "email": "helena.markovic51@mail.hr",
+      "phone": "+385 98 631 9345",
+      "enrolledAt": "2026-08-01",
+      "theoryPassed": false
+    },
+    {
+      "id": 3,
+      "firstName": "Mia",
+      "lastName": "Petrović",
+      "candidateNumber": "AK-2026-003",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "1985-04-19",
+      "email": "mia.petrovic47@mail.hr",
+      "phone": "+385 97 673 6351",
+      "enrolledAt": "2026-09-08",
+      "theoryPassed": true
+    },
+    {
+      "id": 4,
+      "firstName": "Mia",
+      "lastName": "Kovačić",
+      "candidateNumber": "AK-2026-004",
+      "categoryId": 2,
+      "instructorId": 2,
+      "dateOfBirth": "1987-04-14",
+      "email": "mia.kovacic69@mail.hr",
+      "phone": "+385 99 648 1840",
+      "enrolledAt": "2026-06-02",
+      "theoryPassed": true
+    },
+    {
+      "id": 5,
+      "firstName": "Rea",
+      "lastName": "Popović",
+      "candidateNumber": "AK-2026-005",
+      "categoryId": 4,
+      "instructorId": 7,
+      "dateOfBirth": "2000-04-23",
+      "email": "rea.popovic69@mail.hr",
+      "phone": "+385 91 705 8193",
+      "enrolledAt": "2026-05-18",
+      "theoryPassed": false
+    },
+    {
+      "id": 6,
+      "firstName": "Antonio",
+      "lastName": "Horvat",
+      "candidateNumber": "AK-2026-006",
+      "categoryId": 2,
+      "instructorId": 4,
+      "dateOfBirth": "2005-06-04",
+      "email": "antonio.horvat3@mail.hr",
+      "phone": "+385 95 543 4058",
+      "enrolledAt": "2026-07-20",
+      "theoryPassed": false
+    },
+    {
+      "id": 7,
+      "firstName": "Toni",
+      "lastName": "Jurić",
+      "candidateNumber": "AK-2026-007",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "1988-10-02",
+      "email": "toni.juric53@mail.hr",
+      "phone": "+385 91 615 4373",
+      "enrolledAt": "2026-05-20",
+      "theoryPassed": false
+    },
+    {
+      "id": 8,
+      "firstName": "Mia",
+      "lastName": "Vidović",
+      "candidateNumber": "AK-2026-008",
+      "categoryId": 2,
+      "instructorId": 3,
+      "dateOfBirth": "1986-02-27",
+      "email": "mia.vidovic80@mail.hr",
+      "phone": "+385 98 241 2324",
+      "enrolledAt": "2026-08-02",
+      "theoryPassed": true
+    },
+    {
+      "id": 9,
+      "firstName": "Roko",
+      "lastName": "Filipović",
+      "candidateNumber": "AK-2026-009",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "2004-07-09",
+      "email": "roko.filipovic3@mail.hr",
+      "phone": "+385 99 235 9620",
+      "enrolledAt": "2026-06-11",
+      "theoryPassed": false
+    },
+    {
+      "id": 10,
+      "firstName": "Ema",
+      "lastName": "Horvat",
+      "candidateNumber": "AK-2026-010",
+      "categoryId": 2,
+      "instructorId": 3,
+      "dateOfBirth": "1993-04-22",
+      "email": "ema.horvat1@mail.hr",
+      "phone": "+385 92 767 7514",
+      "enrolledAt": "2026-05-04",
+      "theoryPassed": true
+    },
+    {
+      "id": 11,
+      "firstName": "Tena",
+      "lastName": "Šarić",
+      "candidateNumber": "AK-2026-011",
+      "categoryId": 2,
+      "instructorId": 2,
+      "dateOfBirth": "1999-06-16",
+      "email": "tena.saric39@mail.hr",
+      "phone": "+385 92 980 2226",
+      "enrolledAt": "2026-08-02",
+      "theoryPassed": true
+    },
+    {
+      "id": 12,
+      "firstName": "Toni",
+      "lastName": "Božić",
+      "candidateNumber": "AK-2026-012",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "2000-05-22",
+      "email": "toni.bozic26@mail.hr",
+      "phone": "+385 92 121 2596",
+      "enrolledAt": "2026-05-17",
+      "theoryPassed": false
+    },
+    {
+      "id": 13,
+      "firstName": "Mia",
+      "lastName": "Kovačević",
+      "candidateNumber": "AK-2026-013",
+      "categoryId": 4,
+      "instructorId": 7,
+      "dateOfBirth": "2006-08-06",
+      "email": "mia.kovacevic7@mail.hr",
+      "phone": "+385 92 946 2752",
+      "enrolledAt": "2026-05-11",
+      "theoryPassed": true
+    },
+    {
+      "id": 14,
+      "firstName": "Katarina",
+      "lastName": "Novak",
+      "candidateNumber": "AK-2026-014",
+      "categoryId": 2,
+      "instructorId": 4,
+      "dateOfBirth": "1993-02-03",
+      "email": "katarina.novak67@mail.hr",
+      "phone": "+385 99 831 8095",
+      "enrolledAt": "2026-08-16",
+      "theoryPassed": true
+    },
+    {
+      "id": 15,
+      "firstName": "Jakov",
+      "lastName": "Pavlović",
+      "candidateNumber": "AK-2026-015",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "1999-11-14",
+      "email": "jakov.pavlovic64@mail.hr",
+      "phone": "+385 92 867 5349",
+      "enrolledAt": "2026-09-24",
+      "theoryPassed": true
+    },
+    {
+      "id": 16,
+      "firstName": "Lana",
+      "lastName": "Novak",
+      "candidateNumber": "AK-2026-016",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "2006-02-11",
+      "email": "lana.novak54@mail.hr",
+      "phone": "+385 91 996 5628",
+      "enrolledAt": "2026-06-06",
+      "theoryPassed": false
+    },
+    {
+      "id": 17,
+      "firstName": "Lea",
+      "lastName": "Horvat",
+      "candidateNumber": "AK-2026-017",
+      "categoryId": 5,
+      "instructorId": 8,
+      "dateOfBirth": "2001-05-10",
+      "email": "lea.horvat93@mail.hr",
+      "phone": "+385 92 805 1690",
+      "enrolledAt": "2026-05-14",
+      "theoryPassed": false
+    },
+    {
+      "id": 18,
+      "firstName": "Mia",
+      "lastName": "Filipović",
+      "candidateNumber": "AK-2026-018",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "1989-03-05",
+      "email": "mia.filipovic67@mail.hr",
+      "phone": "+385 97 601 3320",
+      "enrolledAt": "2026-07-01",
+      "theoryPassed": false
+    },
+    {
+      "id": 19,
+      "firstName": "Luka",
+      "lastName": "Vidović",
+      "candidateNumber": "AK-2026-019",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "1987-03-28",
+      "email": "luka.vidovic33@mail.hr",
+      "phone": "+385 92 771 1768",
+      "enrolledAt": "2026-09-05",
+      "theoryPassed": false
+    },
+    {
+      "id": 20,
+      "firstName": "Toni",
+      "lastName": "Vuković",
+      "candidateNumber": "AK-2026-020",
+      "categoryId": 5,
+      "instructorId": 8,
+      "dateOfBirth": "1994-11-11",
+      "email": "toni.vukovic82@mail.hr",
+      "phone": "+385 95 903 1810",
+      "enrolledAt": "2026-06-09",
+      "theoryPassed": false
+    },
+    {
+      "id": 21,
+      "firstName": "Lana",
+      "lastName": "Novak",
+      "candidateNumber": "AK-2026-021",
+      "categoryId": 2,
+      "instructorId": 3,
+      "dateOfBirth": "1995-05-05",
+      "email": "lana.novak2@mail.hr",
+      "phone": "+385 92 680 3033",
+      "enrolledAt": "2026-05-07",
+      "theoryPassed": false
+    },
+    {
+      "id": 22,
+      "firstName": "Lucija",
+      "lastName": "Jukić",
+      "candidateNumber": "AK-2026-022",
+      "categoryId": 2,
+      "instructorId": 3,
+      "dateOfBirth": "2005-07-13",
+      "email": "lucija.jukic93@mail.hr",
+      "phone": "+385 92 348 6210",
+      "enrolledAt": "2026-09-03",
+      "theoryPassed": true
+    },
+    {
+      "id": 23,
+      "firstName": "Nika",
+      "lastName": "Knežević",
+      "candidateNumber": "AK-2026-023",
+      "categoryId": 1,
+      "instructorId": 5,
+      "dateOfBirth": "1997-03-07",
+      "email": "nika.knezevic99@mail.hr",
+      "phone": "+385 97 199 2571",
+      "enrolledAt": "2026-09-13",
+      "theoryPassed": true
+    },
+    {
+      "id": 24,
+      "firstName": "Marko",
+      "lastName": "Horvat",
+      "candidateNumber": "AK-2026-024",
+      "categoryId": 4,
+      "instructorId": 7,
+      "dateOfBirth": "1985-04-04",
+      "email": "marko.horvat60@mail.hr",
+      "phone": "+385 95 349 9876",
+      "enrolledAt": "2026-07-16",
+      "theoryPassed": false
+    },
+    {
+      "id": 25,
+      "firstName": "David",
+      "lastName": "Bošnjak",
+      "candidateNumber": "AK-2026-025",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "1990-07-25",
+      "email": "david.bosnjak11@mail.hr",
+      "phone": "+385 99 616 1176",
+      "enrolledAt": "2026-08-20",
+      "theoryPassed": true
+    },
+    {
+      "id": 26,
+      "firstName": "Fran",
+      "lastName": "Mikulić",
+      "candidateNumber": "AK-2026-026",
+      "categoryId": 1,
+      "instructorId": 5,
+      "dateOfBirth": "1986-04-10",
+      "email": "fran.mikulic26@mail.hr",
+      "phone": "+385 97 490 7530",
+      "enrolledAt": "2026-09-06",
+      "theoryPassed": true
+    },
+    {
+      "id": 27,
+      "firstName": "Laura",
+      "lastName": "Horvat",
+      "candidateNumber": "AK-2026-027",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "2001-08-12",
+      "email": "laura.horvat99@mail.hr",
+      "phone": "+385 99 394 4230",
+      "enrolledAt": "2026-08-20",
+      "theoryPassed": true
+    },
+    {
+      "id": 28,
+      "firstName": "Roko",
+      "lastName": "Matić",
+      "candidateNumber": "AK-2026-028",
+      "categoryId": 2,
+      "instructorId": 4,
+      "dateOfBirth": "1992-12-17",
+      "email": "roko.matic13@mail.hr",
+      "phone": "+385 97 267 6020",
+      "enrolledAt": "2026-07-04",
+      "theoryPassed": true
+    },
+    {
+      "id": 29,
+      "firstName": "Rea",
+      "lastName": "Blažević",
+      "candidateNumber": "AK-2026-029",
+      "categoryId": 4,
+      "instructorId": 7,
+      "dateOfBirth": "1998-01-28",
+      "email": "rea.blazevic94@mail.hr",
+      "phone": "+385 91 584 1982",
+      "enrolledAt": "2026-06-01",
+      "theoryPassed": true
+    },
+    {
+      "id": 30,
+      "firstName": "Luka",
+      "lastName": "Vidović",
+      "candidateNumber": "AK-2026-030",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "1992-12-11",
+      "email": "luka.vidovic77@mail.hr",
+      "phone": "+385 99 441 1338",
+      "enrolledAt": "2026-08-03",
+      "theoryPassed": false
+    },
+    {
+      "id": 31,
+      "firstName": "Petra",
+      "lastName": "Pavlović",
+      "candidateNumber": "AK-2026-031",
+      "categoryId": 2,
+      "instructorId": 3,
+      "dateOfBirth": "1996-08-06",
+      "email": "petra.pavlovic3@mail.hr",
+      "phone": "+385 98 378 8639",
+      "enrolledAt": "2026-05-19",
+      "theoryPassed": false
+    },
+    {
+      "id": 32,
+      "firstName": "Borna",
+      "lastName": "Vuković",
+      "candidateNumber": "AK-2026-032",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "2006-10-16",
+      "email": "borna.vukovic68@mail.hr",
+      "phone": "+385 95 795 9498",
+      "enrolledAt": "2026-07-25",
+      "theoryPassed": true
+    },
+    {
+      "id": 33,
+      "firstName": "Helena",
+      "lastName": "Radić",
+      "candidateNumber": "AK-2026-033",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "1986-01-13",
+      "email": "helena.radic65@mail.hr",
+      "phone": "+385 95 453 2173",
+      "enrolledAt": "2026-08-13",
+      "theoryPassed": true
+    },
+    {
+      "id": 34,
+      "firstName": "Klara",
+      "lastName": "Perković",
+      "candidateNumber": "AK-2026-034",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "1989-10-16",
+      "email": "klara.perkovic47@mail.hr",
+      "phone": "+385 91 240 5291",
+      "enrolledAt": "2026-05-11",
+      "theoryPassed": false
+    },
+    {
+      "id": 35,
+      "firstName": "Katarina",
+      "lastName": "Božić",
+      "candidateNumber": "AK-2026-035",
+      "categoryId": 2,
+      "instructorId": 2,
+      "dateOfBirth": "1994-01-20",
+      "email": "katarina.bozic10@mail.hr",
+      "phone": "+385 97 849 9326",
+      "enrolledAt": "2026-05-02",
+      "theoryPassed": true
+    },
+    {
+      "id": 36,
+      "firstName": "Lea",
+      "lastName": "Vidović",
+      "candidateNumber": "AK-2026-036",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "2002-04-13",
+      "email": "lea.vidovic99@mail.hr",
+      "phone": "+385 92 349 2442",
+      "enrolledAt": "2026-06-13",
+      "theoryPassed": true
+    },
+    {
+      "id": 37,
+      "firstName": "Katarina",
+      "lastName": "Horvat",
+      "candidateNumber": "AK-2026-037",
+      "categoryId": 2,
+      "instructorId": 2,
+      "dateOfBirth": "2005-03-05",
+      "email": "katarina.horvat33@mail.hr",
+      "phone": "+385 99 603 4833",
+      "enrolledAt": "2026-05-13",
+      "theoryPassed": false
+    },
+    {
+      "id": 38,
+      "firstName": "Karlo",
+      "lastName": "Vuković",
+      "candidateNumber": "AK-2026-038",
+      "categoryId": 1,
+      "instructorId": 5,
+      "dateOfBirth": "1986-12-25",
+      "email": "karlo.vukovic27@mail.hr",
+      "phone": "+385 98 648 3851",
+      "enrolledAt": "2026-09-22",
+      "theoryPassed": true
+    },
+    {
+      "id": 39,
+      "firstName": "Tomislav",
+      "lastName": "Babić",
+      "candidateNumber": "AK-2026-039",
+      "categoryId": 2,
+      "instructorId": 3,
+      "dateOfBirth": "1988-12-12",
+      "email": "tomislav.babic28@mail.hr",
+      "phone": "+385 92 936 9465",
+      "enrolledAt": "2026-07-14",
+      "theoryPassed": false
+    },
+    {
+      "id": 40,
+      "firstName": "Tena",
+      "lastName": "Radić",
+      "candidateNumber": "AK-2026-040",
+      "categoryId": 5,
+      "instructorId": 8,
+      "dateOfBirth": "1999-05-10",
+      "email": "tena.radic53@mail.hr",
+      "phone": "+385 98 216 5788",
+      "enrolledAt": "2026-05-23",
+      "theoryPassed": false
+    },
+    {
+      "id": 41,
+      "firstName": "Nikola",
+      "lastName": "Knežević",
+      "candidateNumber": "AK-2026-041",
+      "categoryId": 2,
+      "instructorId": 2,
+      "dateOfBirth": "2005-09-22",
+      "email": "nikola.knezevic86@mail.hr",
+      "phone": "+385 95 466 1069",
+      "enrolledAt": "2026-05-12",
+      "theoryPassed": true
+    },
+    {
+      "id": 42,
+      "firstName": "Matej",
+      "lastName": "Perković",
+      "candidateNumber": "AK-2026-042",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "2009-04-24",
+      "email": "matej.perkovic58@mail.hr",
+      "phone": "+385 91 359 3680",
+      "enrolledAt": "2026-07-25",
+      "theoryPassed": true
+    },
+    {
+      "id": 43,
+      "firstName": "David",
+      "lastName": "Perić",
+      "candidateNumber": "AK-2026-043",
+      "categoryId": 3,
+      "instructorId": 6,
+      "dateOfBirth": "2000-03-25",
+      "email": "david.peric7@mail.hr",
+      "phone": "+385 99 991 4479",
+      "enrolledAt": "2026-05-10",
+      "theoryPassed": true
+    },
+    {
+      "id": 44,
+      "firstName": "Leon",
+      "lastName": "Knežević",
+      "candidateNumber": "AK-2026-044",
+      "categoryId": 2,
+      "instructorId": 4,
+      "dateOfBirth": "1992-09-21",
+      "email": "leon.knezevic54@mail.hr",
+      "phone": "+385 91 846 1534",
+      "enrolledAt": "2026-05-23",
+      "theoryPassed": true
+    },
+    {
+      "id": 45,
+      "firstName": "Luka",
+      "lastName": "Petrović",
+      "candidateNumber": "AK-2026-045",
+      "categoryId": 4,
+      "instructorId": 7,
+      "dateOfBirth": "1985-03-02",
+      "email": "luka.petrovic19@mail.hr",
+      "phone": "+385 98 146 1889",
+      "enrolledAt": "2026-07-08",
+      "theoryPassed": false
+    },
+    {
+      "id": 46,
+      "firstName": "Klara",
+      "lastName": "Jurić",
+      "candidateNumber": "AK-2026-046",
+      "categoryId": 2,
+      "instructorId": 1,
+      "dateOfBirth": "2000-07-03",
+      "email": "klara.juric91@mail.hr",
+      "phone": "+385 95 390 8940",
+      "enrolledAt": "2026-05-21",
+      "theoryPassed": true
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "candidateId": 46,
+      "instructorId": 1,
+      "date": "2026-09-01",
+      "startTime": "07:00",
+      "durationMinutes": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": 2,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2026-09-01",
+      "startTime": "09:00",
+      "durationMinutes": 90,
+      "status": "completed",
+      "note": "Vožnja po gradu."
+    },
+    {
+      "id": 3,
+      "candidateId": 4,
+      "instructorId": 2,
+      "date": "2026-09-01",
+      "startTime": "10:00",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "candidateId": 46,
+      "instructorId": 1,
+      "date": "2026-09-01",
+      "startTime": "17:00",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 5,
+      "candidateId": 4,
+      "instructorId": 2,
+      "date": "2026-09-02",
+      "startTime": "11:30",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 6,
+      "candidateId": 22,
+      "instructorId": 3,
+      "date": "2026-09-03",
+      "startTime": "15:00",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 7,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2026-09-03",
+      "startTime": "18:00",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 8,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-09-04",
+      "startTime": "10:00",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 9,
+      "candidateId": 14,
+      "instructorId": 4,
+      "date": "2026-09-04",
+      "startTime": "10:00",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 10,
+      "candidateId": 13,
+      "instructorId": 7,
+      "date": "2026-09-07",
+      "startTime": "08:30",
+      "durationMinutes": 90,
+      "status": "cancelled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 11,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2026-09-07",
+      "startTime": "17:00",
+      "durationMinutes": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": 12,
+      "candidateId": 13,
+      "instructorId": 7,
+      "date": "2026-09-09",
+      "startTime": "08:00",
+      "durationMinutes": 90,
+      "status": "completed",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 13,
+      "candidateId": 15,
+      "instructorId": 6,
+      "date": "2026-09-09",
+      "startTime": "13:30",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 14,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-09-09",
+      "startTime": "15:30",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 15,
+      "candidateId": 38,
+      "instructorId": 5,
+      "date": "2026-09-15",
+      "startTime": "12:00",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 16,
+      "candidateId": 13,
+      "instructorId": 7,
+      "date": "2026-09-15",
+      "startTime": "12:30",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 17,
+      "candidateId": 14,
+      "instructorId": 4,
+      "date": "2026-09-15",
+      "startTime": "13:30",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 18,
+      "candidateId": 41,
+      "instructorId": 2,
+      "date": "2026-09-16",
+      "startTime": "07:00",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 19,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-09-16",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 20,
+      "candidateId": 46,
+      "instructorId": 1,
+      "date": "2026-09-16",
+      "startTime": "11:30",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 21,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-09-17",
+      "startTime": "12:00",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 22,
+      "candidateId": 32,
+      "instructorId": 1,
+      "date": "2026-09-21",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": 23,
+      "candidateId": 27,
+      "instructorId": 1,
+      "date": "2026-09-22",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "status": "completed"
+    },
+    {
+      "id": 24,
+      "candidateId": 13,
+      "instructorId": 7,
+      "date": "2026-09-22",
+      "startTime": "10:30",
+      "durationMinutes": 90,
+      "status": "completed"
+    },
+    {
+      "id": 25,
+      "candidateId": 25,
+      "instructorId": 1,
+      "date": "2026-09-25",
+      "startTime": "08:00",
+      "durationMinutes": 45,
+      "status": "cancelled"
+    },
+    {
+      "id": 26,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2026-09-25",
+      "startTime": "10:30",
+      "durationMinutes": 90,
+      "status": "cancelled"
+    },
+    {
+      "id": 27,
+      "candidateId": 15,
+      "instructorId": 6,
+      "date": "2026-09-29",
+      "startTime": "13:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 28,
+      "candidateId": 36,
+      "instructorId": 6,
+      "date": "2026-10-01",
+      "startTime": "11:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 29,
+      "candidateId": 32,
+      "instructorId": 1,
+      "date": "2026-10-02",
+      "startTime": "13:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 30,
+      "candidateId": 14,
+      "instructorId": 4,
+      "date": "2026-10-05",
+      "startTime": "07:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 31,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-10-05",
+      "startTime": "12:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 32,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2026-10-05",
+      "startTime": "12:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 33,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2026-10-05",
+      "startTime": "15:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 34,
+      "candidateId": 35,
+      "instructorId": 2,
+      "date": "2026-10-08",
+      "startTime": "07:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 35,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2026-10-08",
+      "startTime": "09:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 36,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2026-10-08",
+      "startTime": "15:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 37,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2026-10-12",
+      "startTime": "08:30",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 38,
+      "candidateId": 8,
+      "instructorId": 3,
+      "date": "2026-10-12",
+      "startTime": "17:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 39,
+      "candidateId": 25,
+      "instructorId": 1,
+      "date": "2026-10-13",
+      "startTime": "14:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 40,
+      "candidateId": 27,
+      "instructorId": 1,
+      "date": "2026-10-13",
+      "startTime": "17:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 41,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2026-10-14",
+      "startTime": "12:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 42,
+      "candidateId": 35,
+      "instructorId": 2,
+      "date": "2026-10-14",
+      "startTime": "13:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 43,
+      "candidateId": 35,
+      "instructorId": 2,
+      "date": "2026-10-15",
+      "startTime": "12:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 44,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-10-16",
+      "startTime": "16:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 45,
+      "candidateId": 38,
+      "instructorId": 5,
+      "date": "2026-10-16",
+      "startTime": "17:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 46,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-10-16",
+      "startTime": "18:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 47,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2026-10-19",
+      "startTime": "14:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 48,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2026-10-20",
+      "startTime": "13:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 49,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-10-22",
+      "startTime": "10:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 50,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2026-10-22",
+      "startTime": "16:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 51,
+      "candidateId": 22,
+      "instructorId": 3,
+      "date": "2026-10-26",
+      "startTime": "16:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 52,
+      "candidateId": 27,
+      "instructorId": 1,
+      "date": "2026-10-27",
+      "startTime": "17:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 53,
+      "candidateId": 42,
+      "instructorId": 6,
+      "date": "2026-10-28",
+      "startTime": "09:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 54,
+      "candidateId": 27,
+      "instructorId": 1,
+      "date": "2026-10-30",
+      "startTime": "12:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 55,
+      "candidateId": 15,
+      "instructorId": 6,
+      "date": "2026-11-02",
+      "startTime": "16:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 56,
+      "candidateId": 4,
+      "instructorId": 2,
+      "date": "2026-11-02",
+      "startTime": "17:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 57,
+      "candidateId": 3,
+      "instructorId": 6,
+      "date": "2026-11-03",
+      "startTime": "10:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 58,
+      "candidateId": 3,
+      "instructorId": 6,
+      "date": "2026-11-05",
+      "startTime": "11:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 59,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-11-06",
+      "startTime": "15:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja po gradu."
+    },
+    {
+      "id": 60,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2026-11-06",
+      "startTime": "16:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 61,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-11-10",
+      "startTime": "07:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 62,
+      "candidateId": 35,
+      "instructorId": 2,
+      "date": "2026-11-10",
+      "startTime": "14:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 63,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-11-10",
+      "startTime": "16:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 64,
+      "candidateId": 32,
+      "instructorId": 1,
+      "date": "2026-11-12",
+      "startTime": "08:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja po gradu."
+    },
+    {
+      "id": 65,
+      "candidateId": 36,
+      "instructorId": 6,
+      "date": "2026-11-16",
+      "startTime": "10:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 66,
+      "candidateId": 32,
+      "instructorId": 1,
+      "date": "2026-11-17",
+      "startTime": "10:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 67,
+      "candidateId": 15,
+      "instructorId": 6,
+      "date": "2026-11-17",
+      "startTime": "14:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 68,
+      "candidateId": 8,
+      "instructorId": 3,
+      "date": "2026-11-18",
+      "startTime": "10:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 69,
+      "candidateId": 15,
+      "instructorId": 6,
+      "date": "2026-11-18",
+      "startTime": "14:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 70,
+      "candidateId": 1,
+      "instructorId": 6,
+      "date": "2026-11-19",
+      "startTime": "08:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 71,
+      "candidateId": 22,
+      "instructorId": 3,
+      "date": "2026-11-19",
+      "startTime": "11:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 72,
+      "candidateId": 36,
+      "instructorId": 6,
+      "date": "2026-11-23",
+      "startTime": "11:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 73,
+      "candidateId": 27,
+      "instructorId": 1,
+      "date": "2026-11-23",
+      "startTime": "17:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 74,
+      "candidateId": 36,
+      "instructorId": 6,
+      "date": "2026-11-25",
+      "startTime": "16:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 75,
+      "candidateId": 1,
+      "instructorId": 6,
+      "date": "2026-11-26",
+      "startTime": "07:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 76,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2026-11-26",
+      "startTime": "14:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 77,
+      "candidateId": 36,
+      "instructorId": 6,
+      "date": "2026-11-27",
+      "startTime": "08:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja po gradu."
+    },
+    {
+      "id": 78,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2026-11-27",
+      "startTime": "14:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 79,
+      "candidateId": 13,
+      "instructorId": 7,
+      "date": "2026-11-27",
+      "startTime": "17:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 80,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2026-11-30",
+      "startTime": "10:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 81,
+      "candidateId": 11,
+      "instructorId": 2,
+      "date": "2026-11-30",
+      "startTime": "16:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 82,
+      "candidateId": 36,
+      "instructorId": 6,
+      "date": "2026-12-01",
+      "startTime": "13:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 83,
+      "candidateId": 42,
+      "instructorId": 6,
+      "date": "2026-12-04",
+      "startTime": "07:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 84,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2026-12-07",
+      "startTime": "07:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 85,
+      "candidateId": 38,
+      "instructorId": 5,
+      "date": "2026-12-07",
+      "startTime": "11:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 86,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2026-12-10",
+      "startTime": "10:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 87,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-12-10",
+      "startTime": "17:00",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 88,
+      "candidateId": 35,
+      "instructorId": 2,
+      "date": "2026-12-11",
+      "startTime": "11:30",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 89,
+      "candidateId": 8,
+      "instructorId": 3,
+      "date": "2026-12-14",
+      "startTime": "15:30",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 90,
+      "candidateId": 42,
+      "instructorId": 6,
+      "date": "2026-12-15",
+      "startTime": "08:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 91,
+      "candidateId": 35,
+      "instructorId": 2,
+      "date": "2026-12-16",
+      "startTime": "08:00",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 92,
+      "candidateId": 14,
+      "instructorId": 4,
+      "date": "2026-12-21",
+      "startTime": "08:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 93,
+      "candidateId": 28,
+      "instructorId": 4,
+      "date": "2026-12-21",
+      "startTime": "09:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 94,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2026-12-21",
+      "startTime": "11:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 95,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2026-12-22",
+      "startTime": "13:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 96,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2026-12-23",
+      "startTime": "15:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 97,
+      "candidateId": 32,
+      "instructorId": 1,
+      "date": "2026-12-24",
+      "startTime": "10:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 98,
+      "candidateId": 13,
+      "instructorId": 7,
+      "date": "2026-12-24",
+      "startTime": "12:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja po gradu."
+    },
+    {
+      "id": 99,
+      "candidateId": 22,
+      "instructorId": 3,
+      "date": "2026-12-24",
+      "startTime": "17:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 100,
+      "candidateId": 41,
+      "instructorId": 2,
+      "date": "2026-12-24",
+      "startTime": "18:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 101,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2026-12-25",
+      "startTime": "09:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 102,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2026-12-25",
+      "startTime": "13:00",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 103,
+      "candidateId": 1,
+      "instructorId": 6,
+      "date": "2026-12-25",
+      "startTime": "15:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 104,
+      "candidateId": 41,
+      "instructorId": 2,
+      "date": "2026-12-28",
+      "startTime": "15:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 105,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2026-12-28",
+      "startTime": "16:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja po gradu."
+    },
+    {
+      "id": 106,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2026-12-29",
+      "startTime": "10:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 107,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2026-12-29",
+      "startTime": "14:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 108,
+      "candidateId": 25,
+      "instructorId": 1,
+      "date": "2027-01-01",
+      "startTime": "12:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 109,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2027-01-01",
+      "startTime": "17:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 110,
+      "candidateId": 41,
+      "instructorId": 2,
+      "date": "2027-01-04",
+      "startTime": "08:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 111,
+      "candidateId": 1,
+      "instructorId": 6,
+      "date": "2027-01-05",
+      "startTime": "09:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 112,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2027-01-05",
+      "startTime": "16:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 113,
+      "candidateId": 14,
+      "instructorId": 4,
+      "date": "2027-01-08",
+      "startTime": "15:00",
+      "durationMinutes": 45,
+      "status": "scheduled",
+      "note": "Parkiranje i polukružno okretanje."
+    },
+    {
+      "id": 114,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2027-01-11",
+      "startTime": "13:30",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Vožnja autocestom."
+    },
+    {
+      "id": 115,
+      "candidateId": 23,
+      "instructorId": 5,
+      "date": "2027-01-11",
+      "startTime": "14:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 116,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2027-01-13",
+      "startTime": "12:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 117,
+      "candidateId": 32,
+      "instructorId": 1,
+      "date": "2027-01-13",
+      "startTime": "15:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 118,
+      "candidateId": 43,
+      "instructorId": 6,
+      "date": "2027-01-13",
+      "startTime": "17:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 119,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2027-01-14",
+      "startTime": "13:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 120,
+      "candidateId": 4,
+      "instructorId": 2,
+      "date": "2027-01-14",
+      "startTime": "18:00",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 121,
+      "candidateId": 29,
+      "instructorId": 7,
+      "date": "2027-01-15",
+      "startTime": "10:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 122,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2027-01-15",
+      "startTime": "11:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 123,
+      "candidateId": 3,
+      "instructorId": 6,
+      "date": "2027-01-15",
+      "startTime": "17:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 124,
+      "candidateId": 44,
+      "instructorId": 4,
+      "date": "2027-01-18",
+      "startTime": "08:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 125,
+      "candidateId": 10,
+      "instructorId": 3,
+      "date": "2027-01-20",
+      "startTime": "12:00",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 126,
+      "candidateId": 22,
+      "instructorId": 3,
+      "date": "2027-01-20",
+      "startTime": "14:00",
+      "durationMinutes": 90,
+      "status": "scheduled",
+      "note": "Priprema za ispit."
+    },
+    {
+      "id": 127,
+      "candidateId": 41,
+      "instructorId": 2,
+      "date": "2027-01-20",
+      "startTime": "17:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 128,
+      "candidateId": 1,
+      "instructorId": 6,
+      "date": "2027-01-22",
+      "startTime": "07:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    },
+    {
+      "id": 129,
+      "candidateId": 26,
+      "instructorId": 5,
+      "date": "2027-01-22",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "status": "scheduled"
+    },
+    {
+      "id": 130,
+      "candidateId": 27,
+      "instructorId": 1,
+      "date": "2027-01-26",
+      "startTime": "15:30",
+      "durationMinutes": 90,
+      "status": "scheduled"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Nikolina Radić",
+      "email": "nikolina.radic@autoskola.hr",
+      "role": "staff",
+      "passwordHash": "9cb83bbe31cb5accaace5c69733fde84:c5d7dd5e5b16f362e7cd7ae457e2aab0ee99c75decf06463eef07017d86969eb"
+    },
+    {
+      "id": 2,
+      "name": "Dario Šimić",
+      "email": "dario.simic@autoskola.hr",
+      "role": "user",
+      "passwordHash": "f254bc4b1a0e71b19a61a821e3f94529:1d2ba04a40d133b89f1f5edae7187ecbd3fffd46e378b510f8af029d2e71b07f"
+    },
+    {
+      "id": 3,
+      "name": "Ispitni korisnik",
+      "email": "test@autoskola.hr",
+      "role": "user",
+      "passwordHash": "b6eeae866ce4212397836c13f5551f7e:831d0a03327e5d5053095d634907d68d5ff0fca1ca7ddea19374dd7c77ad8e3e"
+    }
+  ]
+}
