@@ -1,4 +1,6 @@
+import Button from "../components/Button";
 import { MapIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 
 export default function NotFound() {
   return (
@@ -18,6 +20,12 @@ export default function NotFound() {
           Čini se da ste skrenuli s rute. Stranica koju tražite je premještena
           ili nikad nije postojala.
         </p>
+        <Button>
+          <span className="w-4">
+            <ArrowLeftIcon />
+          </span>
+          <span>Natrag</span>
+        </Button>
       </div>
     </div>
   );

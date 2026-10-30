@@ -1,5 +1,6 @@
 import Logo from "../assets/logo.svg?react";
 import NavigationLink from "./NavigationLink";
+import { navigationLinks } from "../config/config";
 
 export default function Navigation() {
   return (
@@ -7,8 +8,9 @@ export default function Navigation() {
       <Logo />
 
       <ul className="flex ml-7 gap-6">
-        <NavigationLink to="/candidates">Kandidati</NavigationLink>
-        <NavigationLink to="/instructors">Instruktori</NavigationLink>
+        {navigationLinks.map((link) => (
+          <NavigationLink to={link.to}>{link.label}</NavigationLink>
+        ))}
       </ul>
     </nav>
   );
