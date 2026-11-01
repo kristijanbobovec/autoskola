@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import SortableHeader from "../components/table/SortableHeader";
+import type { Candidate } from "../types/Candidate";
 
 export default function Candidates() {
-  const [candidates, setCandidates] = useState([]);
+  const [candidates, setCandidates] = useState<Array<Candidate>>([]);
 
   useEffect(() => {
     async function fetchData() {
       const response = await fetch("http://localhost:4100/candidates");
-      const data = await response.json();
+      const data: Array<Candidate> = await response.json();
       setCandidates(data);
 
       console.log(data);

@@ -12,6 +12,14 @@ const navigationLinks: Array<NavigationLinkRecord> = [
     label: "Intruktori",
     to: "/instructors",
   },
+  {
+    label: "Lekcije",
+    to: "/lessons",
+  },
+  {
+    label: "Kategorije",
+    to: "/categories",
+  },
 ];
 
 export { navigationLinks };
