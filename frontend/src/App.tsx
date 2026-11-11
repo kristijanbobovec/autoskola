@@ -1,27 +1,45 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { Navigate, createBrowserRouter, RouterProvider } from "react-router";
 import AppLayout from "./layout/AppLayout";
 import Authentification from "./pages/Authentification";
 import NotFound from "./pages/NotFound";
 import MainLayout from "./layout/MainLayout";
 import Candidates from "./pages/Candidates";
-import Instructors from "./pages/Instructors";
+import candidatesLoader from "./loaders/candidatesLoader";
+import CandidatesError from "./components/candidates/CandidatesError";
+import CandidatesFallback from "./components/candidates/CandidatesFallback";
+
+const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/login",
+        element: <Authentification />,
+      },
+      {
+        element: <MainLayout />,
+        children: [
+          {
+            index: true,
+            element: <Navigate to="/candidates" replace />,
+          },
+          {
+            path: "/candidates",
+            element: <Candidates />,
+            loader: candidatesLoader,
+            errorElement: <CandidatesError />,
+            hydrateFallbackElement: <CandidatesFallback />,
+          },
+        ],
+      },
+      {
+        path: "*",
+        element: <NotFound />,
+      },
+    ],
+  },
+]);
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route path="/login" element={<Authentification />} />
-
-          <Route element={<MainLayout />}>
-            <Route index element={<Navigate to="/candidates" />} />
-            <Route path="/candidates" element={<Candidates />} />
-            <Route path="/instructors" element={<Instructors />} />
-          </Route>
-
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
+  return <RouterProvider router={router} />;
 }

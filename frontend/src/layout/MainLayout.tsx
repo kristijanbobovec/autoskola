@@ -2,7 +2,7 @@ import { Outlet } from "react-router";
 
 export default function MainLayout() {
   return (
-    <main className="max-w-360 mx-auto mt-4 px-4">
+    <main className="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-12">
       <Outlet />
     </main>
   );

@@ -1,7 +1,8 @@
 import type { Category } from "./Category";
+import type { Entity } from "./Entity";
 import type { Instructor } from "./Instructor";
 
-export interface Candidate {
+export interface Candidate extends Entity {
   id: number;
   firstName: string;
   lastName: string;
@@ -10,7 +11,7 @@ export interface Candidate {
   email?: string;
   phone?: string;
   enrolledAt: Date;
-  theroyPassed: boolean;
+  theoryPassed: boolean;
   categoryId: number;
   category?: Category;
   instructorId?: number;

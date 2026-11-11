@@ -1,10 +1,42 @@
-interface ButtonArgs {
+import Spinner from "./Spinner";
+import { buttonStyle } from "./buttonStyle";
+import type { ButtonSize, ButtonVariant } from "./buttonStyle";
+
+interface ButtonArgs extends React.ComponentProps<"button"> {
   children: React.ReactNode;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  loading?: boolean;
+  loadingText?: string;
 }
 
-const baseStyle =
-  "inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 disabled:cursor-not-allowed";
-
-export default function Button({ children }: ButtonArgs) {
-  return <button className={`${baseStyle}`}>{children}</button>;
+export default function Button({
+  children,
+  variant = "primary",
+  size = "md",
+  loading = false,
+  loadingText,
+  type = "button",
+  disabled,
+  className = "",
+  ...props
+}: ButtonArgs) {
+  return (
+    <button
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={`${buttonStyle(variant, size)} ${className}`}
+      {...props}
+    >
+      {loading ? (
+        <>
+          <Spinner />
+          {loadingText ?? children}
+        </>
+      ) : (
+        children
+      )}
+    </button>
+  );
 }

@@ -30,3 +30,14 @@ type Minute =
 export type TimeHHmm = `${Hour}:${Minute}`;
 
 export type LessonStatus = "shedules" | "completed" | "cancelled";
+
+export type SortDirection = "asc" | "desc";
+
+export interface SortState {
+  field: string;
+  direction: SortDirection;
+}
+
+export type TheoryFilter = "all" | "passed" | "notPassed";
+
+export type ListStatus = "loading" | "error" | "empty" | "success";
