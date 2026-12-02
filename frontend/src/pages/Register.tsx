@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import {
   EnvelopeIcon,
@@ -9,12 +10,93 @@ import Alert from "../components/Alert";
 import Button from "../components/Button";
 import FormField from "../components/form/FormField";
 import Input from "../components/form/Input";
+import { useAuth } from "../context/AuthContext";
+import { ApiError } from "../services/ApiClient";
+import { errorMessage } from "../utils/errorMessage";
 
-// TODO: stanje polja, provjera lozinki, slanje na POST /register
+interface RegisterValues {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
+type RegisterErrors = Partial<Record<keyof RegisterValues, string>>;
+
+const emptyValues: RegisterValues = {
+  name: "",
+  email: "",
+  password: "",
+  confirmPassword: "",
+};
+
+// Ista pravila kao na poslužitelju (POST /register)
+function validate(values: RegisterValues): RegisterErrors {
+  const errors: RegisterErrors = {};
+  if (values.name.trim().length < 2) errors.name = "Unesite ime i prezime.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    errors.email = "Unesite ispravnu adresu e-pošte.";
+  }
+  if (values.password.length < 8) {
+    errors.password = "Lozinka mora imati najmanje 8 znakova.";
+  }
+  if (values.confirmPassword !== values.password) {
+    errors.confirmPassword = "Lozinke se ne podudaraju.";
+  }
+  return errors;
+}
+
+// Nakon registracije korisnik je prijavljen, a GuestRoute ga preusmjerava
 export default function Register() {
-  const error: string | undefined = undefined;
-  const errors: Record<string, string> = {}; // npr. { email: "Adresa je već zauzeta." }
-  const isSubmitting = false;
+  const { register } = useAuth();
+  const [values, setValues] = useState(emptyValues);
+  const [errors, setErrors] = useState<RegisterErrors>({});
+  const [error, setError] = useState<string>();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const field = event.target.name as keyof RegisterValues;
+    setValues((current) => ({ ...current, [field]: event.target.value }));
+    // makni grešku polja čim ga korisnik ispravlja
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const validationErrors = validate(values);
+    setErrors(validationErrors);
+    setError(undefined);
+    if (Object.keys(validationErrors).length > 0) return;
+
+    setIsSubmitting(true);
+    try {
+      await register(values.name.trim(), values.email.trim(), values.password);
+    } catch (err) {
+      if (err instanceof ApiError && err.fields) {
+        setErrors(err.fields);
+      } else {
+        setError(errorMessage(err));
+      }
+      setIsSubmitting(false);
+    }
+  }
+
+  function fieldProps(field: keyof RegisterValues) {
+    return {
+      name: field,
+      value: values[field],
+      onChange: handleChange,
+      disabled: isSubmitting,
+      "aria-invalid": errors[field] ? true : undefined,
+      "aria-describedby": errors[field]
+        ? `register-${field}-error`
+        : field === "password"
+          ? "register-password-hint"
+          : undefined,
+    };
+  }
 
   return (
     <AuthLayout
@@ -34,7 +116,7 @@ export default function Register() {
     >
       <form
         noValidate
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleSubmit}
         className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
       >
         {error && <Alert variant="error">{error}</Alert>}
@@ -47,7 +129,7 @@ export default function Register() {
         >
           <Input
             id="register-name"
-            name="name"
+            {...fieldProps("name")}
             autoComplete="name"
             icon={UserIcon}
             autoFocus
@@ -62,7 +144,7 @@ export default function Register() {
         >
           <Input
             id="register-email"
-            name="email"
+            {...fieldProps("email")}
             type="email"
             autoComplete="email"
             icon={EnvelopeIcon}
@@ -78,7 +160,7 @@ export default function Register() {
         >
           <Input
             id="register-password"
-            name="password"
+            {...fieldProps("password")}
             type="password"
             autoComplete="new-password"
             icon={LockClosedIcon}
@@ -86,14 +168,14 @@ export default function Register() {
         </FormField>
 
         <FormField
-          id="register-confirm"
+          id="register-confirmPassword"
           label="Ponovite lozinku"
           required
           error={errors.confirmPassword}
         >
           <Input
-            id="register-confirm"
-            name="confirmPassword"
+            id="register-confirmPassword"
+            {...fieldProps("confirmPassword")}
             type="password"
             autoComplete="new-password"
             icon={LockClosedIcon}

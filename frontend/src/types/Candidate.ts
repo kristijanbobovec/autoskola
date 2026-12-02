@@ -7,10 +7,10 @@ export interface Candidate extends Entity {
   firstName: string;
   lastName: string;
   candidateNumber: string;
-  dateOfBirth: Date;
+  dateOfBirth: string; // GGGG-MM-DD
   email?: string;
   phone?: string;
-  enrolledAt: Date;
+  enrolledAt: string; // GGGG-MM-DD
   theoryPassed: boolean;
   categoryId: number;
   category?: Category;

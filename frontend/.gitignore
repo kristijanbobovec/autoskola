@@ -24,3 +24,7 @@ CLAUDE.md
 *.njsproj
 *.sln
 *.sw?
+
+# lokalne varijable okruženja
+.env
+.env.local

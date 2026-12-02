@@ -1,14 +1,13 @@
 import { Outlet } from "react-router";
 import Navigation from "../components/Navigation";
-import { DUMMY_USER } from "../data/dummy";
+import { useAuth } from "../context/AuthContext";
 
 export default function AppLayout() {
-  // TODO: prijavljeni korisnik (undefined = gost) i odjava
-  const user = DUMMY_USER;
+  const { user, logout } = useAuth();
 
   return (
     <>
-      <Navigation user={user} onLogout={undefined} />
+      <Navigation user={user ?? undefined} onLogout={logout} />
       <Outlet />
     </>
   );
