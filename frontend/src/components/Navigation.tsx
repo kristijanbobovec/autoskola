@@ -11,7 +11,7 @@ import Button from "./Button";
 import { buttonStyle } from "./buttonStyle";
 import NavigationLink from "./NavigationLink";
 import { navigationLinks } from "../config/config";
-import type { User } from "../types/User";
+import { roleLabels, type User } from "../types/User";
 
 interface NavigationArgs {
   // bez korisnika = gost
@@ -19,7 +19,15 @@ interface NavigationArgs {
   onLogout?: () => void;
 }
 
+// "Ivana Horvat Kos" → ["Ivana", "Horvat Kos"] za inicijale
+function splitName(name: string) {
+  const [firstName = "", ...rest] = name.trim().split(/\s+/);
+  return { firstName, lastName: rest.join(" ") };
+}
+
 export default function Navigation({ user, onLogout }: NavigationArgs) {
+  const initials = user ? splitName(user.name) : null;
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -65,12 +73,17 @@ export default function Navigation({ user, onLogout }: NavigationArgs) {
             {user ? (
               <>
                 <div className="flex items-center gap-2.5">
-                  <Avatar firstName={user.firstName} lastName={user.lastName} />
+                  <Avatar
+                    firstName={initials!.firstName}
+                    lastName={initials!.lastName}
+                  />
                   <div className="flex flex-col">
                     <span className="text-sm/5 font-semibold text-slate-900">
-                      {user.firstName} {user.lastName}
+                      {user.name}
                     </span>
-                    <span className="text-xs text-slate-500">{user.role}</span>
+                    <span className="text-xs text-slate-500">
+                      {roleLabels[user.role]}
+                    </span>
                   </div>
                 </div>
                 <Button variant="secondary" onClick={onLogout}>
@@ -127,19 +140,25 @@ export default function Navigation({ user, onLogout }: NavigationArgs) {
               {user ? (
                 <div className="flex items-center gap-3">
                   <Avatar
-                    firstName={user.firstName}
-                    lastName={user.lastName}
+                    firstName={initials!.firstName}
+                    lastName={initials!.lastName}
                     size="lg"
                   />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-[15px] font-semibold text-slate-900">
-                      {user.firstName} {user.lastName}
+                      {user.name}
                     </span>
                     <span className="text-[13px] text-slate-500">
-                      {user.role}
+                      {roleLabels[user.role]}
                     </span>
                   </div>
-                  <Button variant="secondary" onClick={onLogout}>
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      closeMenu();
+                      onLogout?.();
+                    }}
+                  >
                     <ArrowRightStartOnRectangleIcon
                       className="size-4"
                       aria-hidden="true"

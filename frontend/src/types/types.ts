@@ -29,7 +29,7 @@ type Minute =
 
 export type TimeHHmm = `${Hour}:${Minute}`;
 
-export type LessonStatus = "shedules" | "completed" | "cancelled";
+export type LessonStatus = "scheduled" | "completed" | "cancelled";
 
 export type SortDirection = "asc" | "desc";
 

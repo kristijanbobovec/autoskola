@@ -8,6 +8,8 @@ import { formatDate } from "../../utils/formatDate";
 interface CandidateCardListArgs {
   candidates: Array<Candidate>;
   onCardClick?: (candidate: Candidate) => void;
+  // state za <Link> na detalje (npr. filtri liste)
+  linkState?: unknown;
 }
 
 const termStyle = "text-xs text-slate-500";
@@ -17,6 +19,7 @@ const detailStyle = "mt-0.5 text-sm text-slate-800";
 export default function CandidateCardList({
   candidates,
   onCardClick,
+  linkState,
 }: CandidateCardListArgs) {
   return (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
@@ -30,6 +33,7 @@ export default function CandidateCardList({
             <div className="min-w-0">
               <Link
                 to={`/candidates/${candidate.id}`}
+                state={linkState}
                 onClick={(e) => e.stopPropagation()}
                 className="rounded-sm text-base font-semibold text-slate-900"
               >

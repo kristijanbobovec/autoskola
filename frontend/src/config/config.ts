@@ -4,14 +4,10 @@ export interface NavigationLinkRecord {
 }
 
 const navigationLinks: Array<NavigationLinkRecord> = [
-  {
-    label: "Kandidati",
-    to: "/candidates",
-  },
-  {
-    label: "Instruktori",
-    to: "/instructors",
-  },
+  { label: "Kandidati", to: "/candidates" },
+  { label: "Instruktori", to: "/instructors" },
+  { label: "Vožnje", to: "/lessons" },
+  { label: "Kategorije", to: "/categories" },
 ];
 
 export interface SortFieldRecord {
@@ -28,6 +24,30 @@ const candidateSortFields: Array<SortFieldRecord> = [
   { label: "Propisi", field: "theoryPassed" },
 ];
 
+const instructorSortFields: Array<SortFieldRecord> = [
+  { label: "Ime i prezime", field: "lastName" },
+  { label: "Kategorija", field: "categoryId" },
+  { label: "E-pošta", field: "email" },
+  { label: "Telefon", field: "phone" },
+];
+
+const lessonSortFields: Array<SortFieldRecord> = [
+  { label: "Datum", field: "date" },
+  { label: "Vrijeme", field: "startTime" },
+  { label: "Kandidat", field: "candidateId" },
+  { label: "Instruktor", field: "instructorId" },
+  { label: "Status", field: "status" },
+];
+
 const pageSizeOptions: Array<number> = [10, 20, 50];
 
-export { navigationLinks, candidateSortFields, pageSizeOptions };
+const lessonDurations: Array<number> = [45, 90];
+
+export {
+  navigationLinks,
+  candidateSortFields,
+  instructorSortFields,
+  lessonSortFields,
+  pageSizeOptions,
+  lessonDurations,
+};

@@ -13,6 +13,8 @@ interface CandidateTableArgs {
   sort?: SortState;
   onSort?: (field: string) => void;
   onRowClick?: (candidate: Candidate) => void;
+  // state za <Link> na detalje (npr. filtri liste)
+  linkState?: unknown;
   // podnožje tablice, npr. <Pagination />
   children?: React.ReactNode;
 }
@@ -25,6 +27,7 @@ export default function CandidateTable({
   sort,
   onSort,
   onRowClick,
+  linkState,
   children,
 }: CandidateTableArgs) {
   return (
@@ -63,6 +66,7 @@ export default function CandidateTable({
               <td className="truncate px-4">
                 <Link
                   to={`/candidates/${candidate.id}`}
+                  state={linkState}
                   onClick={(e) => e.stopPropagation()}
                   className="rounded-sm font-semibold text-slate-900 hover:text-blue-700"
                 >
