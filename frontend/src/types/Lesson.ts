@@ -4,7 +4,7 @@ import type { LessonStatus, TimeHHmm } from "./types";
 
 export interface Lesson {
   id: number;
-  date: Date;
+  date: string; // GGGG-MM-DD
   startTime: TimeHHmm;
   durationMinutes: number;
   status?: LessonStatus;

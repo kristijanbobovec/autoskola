@@ -26,9 +26,12 @@ export const fetchInstructors = createAsyncThunk<
       return rejectWithValue(errorMessage(error));
     }
   },
-  // ne pokreći drugi dohvat dok jedan traje
+  // dohvati samo jednom (ili ponovno nakon greške)
   {
-    condition: (_, { getState }) => getState().instructors.status !== "loading",
+    condition: (_, { getState }) => {
+      const { status } = getState().instructors;
+      return status === "idle" || status === "failed";
+    },
   },
 );
 

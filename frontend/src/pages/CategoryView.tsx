@@ -59,9 +59,7 @@ export default function CategoryView() {
             <h1 className="truncate text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               {category.name}
             </h1>
-            <p className="text-sm text-slate-600">
-              Kategorija {category.code}
-            </p>
+            <p className="text-sm text-slate-600">Kategorija {category.code}</p>
           </div>
         </div>
 
@@ -86,7 +84,10 @@ export default function CategoryView() {
         </h2>
         <dl className="grid grid-cols-3 divide-x divide-slate-200">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1 px-4 py-4 sm:px-6">
+            <div
+              key={stat.label}
+              className="flex flex-col gap-1 px-4 py-4 sm:px-6"
+            >
               <dt className="text-xs text-slate-500">{stat.label}</dt>
               <dd className="text-2xl font-semibold text-slate-900 tabular-nums">
                 {stat.value}

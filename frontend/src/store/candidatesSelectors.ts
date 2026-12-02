@@ -82,3 +82,25 @@ export const selectHasActiveFilters = createSelector(
   ({ search, categoryId, theory }) =>
     search.trim() !== "" || categoryId !== "" || theory !== "all",
 );
+
+const selectLessons = (state: RootState) => state.lessons.items;
+
+export const selectCandidateById = createSelector(
+  [selectCandidates, (_: RootState, id: number) => id],
+  (candidates, id) => candidates.find((candidate) => candidate.id === id),
+);
+
+// Vožnje jednog kandidata s instruktorom, najnovije prve
+export const selectCandidateLessons = createSelector(
+  [selectLessons, selectInstructors, (_: RootState, id: number) => id],
+  (lessons, instructors, id) => {
+    const instructorById = new Map(instructors.map((i) => [i.id, i]));
+    const own = lessons
+      .filter((lesson) => lesson.candidateId === id)
+      .map((lesson) => ({
+        ...lesson,
+        instructor: instructorById.get(lesson.instructorId),
+      }));
+    return sortBy(own, [(l) => l.date, (l) => l.startTime], "desc");
+  },
+);

@@ -20,7 +20,9 @@ export interface Candidate extends Entity {
 
 export type CreateCandidateDto = Omit<
   Candidate,
-  "id" | "instructor" | "category"
->;
+  "id" | "instructor" | "category" | "instructorId"
+> & {
+  instructorId: number | null; // null = bez instruktora
+};
 
 export type UpdateCandidateDto = Partial<CreateCandidateDto>;

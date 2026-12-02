@@ -1,6 +1,7 @@
-import type { Candidate } from "../types/Candidate";
+import type { Candidate, CreateCandidateDto } from "../types/Candidate";
 import type { Category } from "../types/Category";
 import type { Instructor } from "../types/Instructor";
+import type { Lesson } from "../types/Lesson";
 import type { User } from "../types/User";
 
 const API_URL = import.meta.env.VITE_BASE_URL;
@@ -86,4 +87,41 @@ function getInstructors() {
   return request<Array<Instructor>>("/instructors");
 }
 
-export { getCandidates, getCategories, getInstructors };
+function getLessons() {
+  return request<Array<Lesson>>("/lessons");
+}
+
+function createCandidate(data: CreateCandidateDto, token: string | null) {
+  return request<Candidate>("/candidates", {
+    method: "POST",
+    body: data,
+    token,
+  });
+}
+
+// PUT zamjenjuje cijeli zapis: izostavljena opcionalna polja se brišu
+function updateCandidate(
+  id: number,
+  data: CreateCandidateDto,
+  token: string | null,
+) {
+  return request<Candidate>(`/candidates/${id}`, {
+    method: "PUT",
+    body: data,
+    token,
+  });
+}
+
+function deleteCandidate(id: number, token: string | null) {
+  return request<null>(`/candidates/${id}`, { method: "DELETE", token });
+}
+
+export {
+  getCandidates,
+  getCategories,
+  getInstructors,
+  getLessons,
+  createCandidate,
+  updateCandidate,
+  deleteCandidate,
+};

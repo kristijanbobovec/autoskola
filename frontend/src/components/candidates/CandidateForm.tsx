@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Alert from "../Alert";
 import FormField from "../form/FormField";
 import FormActions from "../form/FormActions";
@@ -13,6 +14,8 @@ interface CandidateFormArgs {
   candidate?: Candidate; // undefined = novi kandidat
   categories: Array<Category>;
   instructors: Array<Instructor>;
+  // početne vrijednosti za novog kandidata
+  defaults?: { candidateNumber?: string; enrolledAt?: string };
   message?: string; // opća poruka greške s API-ja
   errors?: Record<string, string>; // greške po polju ({ fields } s API-ja)
   isSubmitting?: boolean;
@@ -37,12 +40,24 @@ export default function CandidateForm({
   candidate,
   categories,
   instructors,
+  defaults = {},
   message,
   errors = {},
   isSubmitting = false,
   cancelTo,
   onSubmit,
 }: CandidateFormArgs) {
+  // kategorija je kontrolirana da bi se instruktori filtrirali prema njoj
+  const [categoryId, setCategoryId] = useState(
+    candidate?.categoryId ? String(candidate.categoryId) : "",
+  );
+  const [instructorId, setInstructorId] = useState(
+    candidate?.instructorId ? String(candidate.instructorId) : "",
+  );
+  const categoryInstructors = categoryId
+    ? instructors.filter((i) => String(i.categoryId) === categoryId)
+    : instructors;
+
   return (
     <form
       noValidate
@@ -142,7 +157,9 @@ export default function CandidateForm({
             <Input
               {...field("candidateNumber", errors)}
               placeholder="AK-2026-001"
-              defaultValue={candidate?.candidateNumber}
+              defaultValue={
+                candidate?.candidateNumber ?? defaults.candidateNumber
+              }
             />
           </FormField>
 
@@ -155,7 +172,11 @@ export default function CandidateForm({
             <Input
               {...field("enrolledAt", errors)}
               type="date"
-              defaultValue={dateInputValue(candidate?.enrolledAt)}
+              defaultValue={
+                candidate
+                  ? dateInputValue(candidate.enrolledAt)
+                  : defaults.enrolledAt
+              }
             />
           </FormField>
 
@@ -167,7 +188,17 @@ export default function CandidateForm({
           >
             <Select
               {...field("categoryId", errors)}
-              defaultValue={candidate?.categoryId ?? ""}
+              value={categoryId}
+              onChange={(e) => {
+                setCategoryId(e.target.value);
+                // instruktor druge kategorije više ne odgovara
+                const stillValid = instructors.some(
+                  (i) =>
+                    String(i.id) === instructorId &&
+                    String(i.categoryId) === e.target.value,
+                );
+                if (!stillValid) setInstructorId("");
+              }}
             >
               <option value="">Odaberite kategoriju</option>
               {categories.map((category) => (
@@ -178,7 +209,6 @@ export default function CandidateForm({
             </Select>
           </FormField>
 
-          {/* TODO: filtrirati instruktore prema odabranoj kategoriji */}
           <FormField
             id="candidate-instructorId"
             label="Instruktor"
@@ -186,10 +216,11 @@ export default function CandidateForm({
           >
             <Select
               {...field("instructorId", errors)}
-              defaultValue={candidate?.instructorId ?? ""}
+              value={instructorId}
+              onChange={(e) => setInstructorId(e.target.value)}
             >
               <option value="">Bez instruktora</option>
-              {instructors.map((instructor) => (
+              {categoryInstructors.map((instructor) => (
                 <option key={instructor.id} value={instructor.id}>
                   {instructor.firstName} {instructor.lastName}
                 </option>

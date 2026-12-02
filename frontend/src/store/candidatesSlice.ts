@@ -4,7 +4,7 @@ import {
   type PayloadAction,
 } from "@reduxjs/toolkit";
 import * as ApiClient from "../services/ApiClient";
-import type { Candidate } from "../types/Candidate";
+import type { Candidate, CreateCandidateDto } from "../types/Candidate";
 import type { SortState, TheoryFilter } from "../types/types";
 import { errorMessage } from "../utils/errorMessage";
 import type { FetchStatus } from "./types";
@@ -56,10 +56,66 @@ export const fetchCandidates = createAsyncThunk<
       return rejectWithValue(errorMessage(error));
     }
   },
+  // Dohvati samo ako još nije dohvaćeno (ili je prošli put palo).
+  // Poslije se store ažurira lokalno (create/delete), bez ponovnog dohvata.
   {
-    condition: (_, { getState }) => getState().candidates.status !== "loading",
+    condition: (_, { getState }) => {
+      const { status } = getState().candidates;
+      return status === "idle" || status === "failed";
+    },
   },
 );
+
+interface ThunkError {
+  message: string;
+  fields?: Record<string, string>;
+}
+
+// POST /candidates; odgovor (s id-jem) dodaje se u postojeći popis
+export const createCandidate = createAsyncThunk<
+  Candidate,
+  { data: CreateCandidateDto; token: string | null },
+  { rejectValue: ThunkError }
+>("candidates/create", async ({ data, token }, { rejectWithValue }) => {
+  try {
+    return await ApiClient.createCandidate(data, token);
+  } catch (error) {
+    return rejectWithValue({
+      message: errorMessage(error),
+      fields: error instanceof ApiClient.ApiError ? error.fields : undefined,
+    });
+  }
+});
+
+// PUT /candidates/:id; odgovor zamjenjuje postojeći zapis u popisu
+export const updateCandidate = createAsyncThunk<
+  Candidate,
+  { id: number; data: CreateCandidateDto; token: string | null },
+  { rejectValue: ThunkError }
+>("candidates/update", async ({ id, data, token }, { rejectWithValue }) => {
+  try {
+    return await ApiClient.updateCandidate(id, data, token);
+  } catch (error) {
+    return rejectWithValue({
+      message: errorMessage(error),
+      fields: error instanceof ApiClient.ApiError ? error.fields : undefined,
+    });
+  }
+});
+
+// DELETE /candidates/:id; zapis se miče iz popisa (vožnje miče lessonsSlice)
+export const deleteCandidate = createAsyncThunk<
+  number,
+  { id: number; token: string | null },
+  { rejectValue: string }
+>("candidates/delete", async ({ id, token }, { rejectWithValue }) => {
+  try {
+    await ApiClient.deleteCandidate(id, token);
+    return id;
+  } catch (error) {
+    return rejectWithValue(errorMessage(error));
+  }
+});
 
 const candidatesSlice = createSlice({
   name: "candidates",
@@ -128,6 +184,16 @@ const candidatesSlice = createSlice({
       .addCase(fetchCandidates.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload;
+      })
+      .addCase(createCandidate.fulfilled, (state, action) => {
+        state.items.push(action.payload);
+      })
+      .addCase(updateCandidate.fulfilled, (state, action) => {
+        const index = state.items.findIndex((c) => c.id === action.payload.id);
+        if (index !== -1) state.items[index] = action.payload;
+      })
+      .addCase(deleteCandidate.fulfilled, (state, action) => {
+        state.items = state.items.filter((c) => c.id !== action.payload);
       });
   },
 });

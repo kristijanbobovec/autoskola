@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import {
   MagnifyingGlassIcon,
@@ -18,9 +17,9 @@ import CandidateListSkeleton from "../components/candidates/CandidateListSkeleto
 import Pagination from "../components/table/Pagination";
 import PaginationSummary from "../components/table/PaginationSummary";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useCandidatesData } from "../hooks/useCandidatesData";
 import {
   categoryChanged,
-  fetchCandidates,
   filtersCleared,
   pageChanged,
   pageSizeChanged,
@@ -30,8 +29,6 @@ import {
   sortToggled,
   theoryChanged,
 } from "../store/candidatesSlice";
-import { fetchCategories } from "../store/categoriesSlice";
-import { fetchInstructors } from "../store/instructorsSlice";
 import {
   selectCandidateList,
   selectCandidatesPage,
@@ -46,24 +43,8 @@ export default function Candidates() {
   const pageResult = useAppSelector(selectCandidatesPage);
   const hasActiveFilters = useAppSelector(selectHasActiveFilters);
   const categories = useAppSelector((state) => state.categories.items);
-  const status = useAppSelector((state) => state.candidates.status);
-  const error = useAppSelector((state) => state.candidates.error);
-  const hasLoaded = useAppSelector(
-    (state) => state.candidates.items.length > 0,
-  );
-
-  function loadData() {
-    dispatch(fetchCandidates());
-    dispatch(fetchCategories());
-    dispatch(fetchInstructors());
-  }
-
-  // Pri svakom ulasku osvježi popis (npr. nakon dodavanja kandidata)
-  useEffect(() => {
-    dispatch(fetchCandidates());
-    dispatch(fetchCategories());
-    dispatch(fetchInstructors());
-  }, [dispatch]);
+  // dohvaća samo ako podaci još nisu u storeu
+  const { status, error, retry } = useCandidatesData();
 
   const pagination = {
     page: pageResult.page,
@@ -76,17 +57,14 @@ export default function Candidates() {
   const clearFilters = () => dispatch(filtersCleared());
 
   function renderList() {
-    // skeleton samo pri prvom učitavanju; kasnije ostaju stari podaci
-    if (!hasLoaded && (status === "idle" || status === "loading")) {
-      return <CandidateListSkeleton />;
-    }
+    if (status === "loading") return <CandidateListSkeleton />;
 
-    if (status === "failed" && !hasLoaded) {
+    if (status === "failed") {
       return (
         <Alert
           variant="error"
           title="Kandidati se nisu učitali"
-          onRetry={loadData}
+          onRetry={retry}
         >
           {error}
         </Alert>
@@ -125,12 +103,6 @@ export default function Candidates() {
 
     return (
       <>
-        {status === "failed" && (
-          <Alert variant="error" title="Popis nije osvježen" onRetry={loadData}>
-            {error}
-          </Alert>
-        )}
-
         <CandidateTable
           candidates={pageResult.items}
           sort={list.sort}

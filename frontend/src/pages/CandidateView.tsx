@@ -1,10 +1,12 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
 import {
   PencilSquareIcon,
   PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
 import { buttonStyle } from "../components/buttonStyle";
+import Alert from "../components/Alert";
 import Avatar from "../components/Avatar";
 import Badge from "../components/Badge";
 import BackLink from "../components/BackLink";
@@ -12,29 +14,78 @@ import Button from "../components/Button";
 import CategoryBadge from "../components/CategoryBadge";
 import ConfirmDialog from "../components/ConfirmDialog";
 import DetailCard, { type DetailRecord } from "../components/DetailCard";
+import LoadingState from "../components/LoadingState";
+import RecordNotFound from "../components/RecordNotFound";
 import CandidateLessons from "../components/candidates/CandidateLessons";
-import {
-  DUMMY_CANDIDATES,
-  DUMMY_CANDIDATE_LESSONS,
-  DUMMY_LESSON_SUMMARY,
-} from "../data/dummy";
+import { useAuth } from "../context/AuthContext";
+import { useCandidate } from "../hooks/useCandidate";
+import { useAppDispatch } from "../store/hooks";
+import { deleteCandidate } from "../store/candidatesSlice";
 import { calculateAge, formatDate } from "../utils/formatDate";
 
 const linkStyle = "text-blue-700 hover:underline";
 
-// Ako kandidat ne postoji:
-// <RecordNotFound title="Kandidat ne postoji" backTo="/candidates" backLabel="Natrag na kandidate" />
 export default function CandidateView() {
-  // TODO: dohvatiti kandidata prema :id iz URL-a
-  const candidate = DUMMY_CANDIDATES[0];
-  const lessons = DUMMY_CANDIDATE_LESSONS;
-  const summary = DUMMY_LESSON_SUMMARY;
+  const { id } = useParams();
+  const candidateId = Number(id);
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { user, token } = useAuth();
 
-  // TODO: otvaranje/zatvaranje dijaloga i brisanje (true = vidi dizajn dijaloga)
-  const isDeleteOpen = false;
+  const { candidate, lessons, summary, status, error, retry } =
+    useCandidate(candidateId);
+
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string>();
+
+  // Prikaz čeka samo ako kandidat još nije u storeu
+  if (!candidate) {
+    if (status === "loading")
+      return <LoadingState label="Učitavanje kandidata…" />;
+    if (status === "failed") {
+      return (
+        <section className="flex flex-col gap-4 sm:gap-6">
+          <BackLink to="/candidates">Kandidati</BackLink>
+          <Alert
+            variant="error"
+            title="Kandidat se nije učitao"
+            onRetry={retry}
+          >
+            {error}
+          </Alert>
+        </section>
+      );
+    }
+    return (
+      <RecordNotFound
+        title="Kandidat ne postoji"
+        backTo="/candidates"
+        backLabel="Natrag na kandidate"
+      />
+    );
+  }
 
   const { category, instructor } = candidate;
   const name = `${candidate.firstName} ${candidate.lastName}`;
+
+  function closeDeleteDialog() {
+    setIsDeleteOpen(false);
+    setDeleteError(undefined);
+  }
+
+  async function handleDelete() {
+    setIsDeleting(true);
+    setDeleteError(undefined);
+    const result = await dispatch(deleteCandidate({ id: candidateId, token }));
+    if (deleteCandidate.fulfilled.match(result)) {
+      // kandidat je već maknut iz storea, popis se ne dohvaća ponovno
+      navigate("/candidates", { replace: true });
+      return;
+    }
+    setDeleteError(result.payload ?? "Kandidat nije obrisan.");
+    setIsDeleting(false);
+  }
 
   const personal: Array<DetailRecord> = [
     {
@@ -77,10 +128,13 @@ export default function CandidateView() {
     {
       label: "Kategorija",
       value: category ? (
-        <span className="inline-flex items-center gap-2">
+        <Link
+          to={`/categories/${category.id}`}
+          className="inline-flex items-center gap-2 hover:text-blue-700"
+        >
           <CategoryBadge>{category.code}</CategoryBadge>
           {category.name}
-        </span>
+        </Link>
       ) : (
         "—"
       ),
@@ -131,19 +185,22 @@ export default function CandidateView() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:flex">
-          <Link
-            to={`/candidates/${candidate.id}/edit`}
-            className={buttonStyle("secondary")}
-          >
-            <PencilSquareIcon className="size-4" aria-hidden="true" />
-            Uredi
-          </Link>
-          <Button variant="secondary">
-            <TrashIcon className="size-4" aria-hidden="true" />
-            Obriši
-          </Button>
-        </div>
+        {/* Izmjene samo za prijavljenog korisnika (čitanje je javno) */}
+        {user && (
+          <div className="grid grid-cols-2 gap-3 sm:flex">
+            <Link
+              to={`/candidates/${candidate.id}/edit`}
+              className={buttonStyle("secondary")}
+            >
+              <PencilSquareIcon className="size-4" aria-hidden="true" />
+              Uredi
+            </Link>
+            <Button variant="secondary" onClick={() => setIsDeleteOpen(true)}>
+              <TrashIcon className="size-4" aria-hidden="true" />
+              Obriši
+            </Button>
+          </div>
+        )}
       </header>
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
@@ -155,10 +212,12 @@ export default function CandidateView() {
         lessons={lessons}
         summary={summary}
         action={
-          <Link to="/lessons/new" className={buttonStyle("secondary", "sm")}>
-            <PlusIcon className="size-4" aria-hidden="true" />
-            Zakaži vožnju
-          </Link>
+          user && (
+            <Link to="/lessons/new" className={buttonStyle("secondary", "sm")}>
+              <PlusIcon className="size-4" aria-hidden="true" />
+              Zakaži vožnju
+            </Link>
+          )
         }
       />
 
@@ -167,8 +226,10 @@ export default function CandidateView() {
         title="Obrisati kandidata?"
         confirmLabel="Obriši kandidata"
         loadingLabel="Brisanje…"
-        onConfirm={() => {}}
-        onClose={() => {}}
+        isLoading={isDeleting}
+        error={deleteError}
+        onConfirm={handleDelete}
+        onClose={closeDeleteDialog}
       >
         <p>
           Kandidat <strong className="text-slate-900">{name}</strong> (

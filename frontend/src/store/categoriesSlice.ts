@@ -26,11 +26,12 @@ export const fetchCategories = createAsyncThunk<
       return rejectWithValue(errorMessage(error));
     }
   },
-  // malo se mijenjaju: dohvati samo ako još nisu učitane
+  // dohvati samo jednom (ili ponovno nakon greške)
   {
-    condition: (_, { getState }) =>
-      getState().categories.status === "idle" ||
-      getState().categories.status === "failed",
+    condition: (_, { getState }) => {
+      const { status } = getState().categories;
+      return status === "idle" || status === "failed";
+    },
   },
 );
 
