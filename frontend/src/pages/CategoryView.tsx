@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
 import {
   IdentificationIcon,
   PencilSquareIcon,
@@ -6,44 +7,88 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import { buttonStyle } from "../components/buttonStyle";
+import Alert from "../components/Alert";
 import BackLink from "../components/BackLink";
 import Button from "../components/Button";
 import ConfirmDialog from "../components/ConfirmDialog";
 import EmptyState from "../components/EmptyState";
+import LoadingState from "../components/LoadingState";
+import RecordNotFound from "../components/RecordNotFound";
 import CandidateTable from "../components/candidates/CandidateTable";
 import CandidateCardList from "../components/candidates/CandidateCardList";
 import InstructorTable from "../components/instructors/InstructorTable";
 import InstructorCardList from "../components/instructors/InstructorCardList";
-import {
-  DUMMY_CANDIDATES,
-  DUMMY_CATEGORIES,
-  DUMMY_INSTRUCTORS,
-} from "../data/dummy";
+import { useAuth } from "../context/AuthContext";
+import { useCategory } from "../hooks/useCategory";
+import { useAppDispatch } from "../store/hooks";
+import { deleteCategory } from "../store/categoriesSlice";
 
-// Ako kategorija ne postoji:
-// <RecordNotFound title="Kategorija ne postoji" backTo="/categories" backLabel="Natrag na kategorije" />
 export default function CategoryView() {
-  // TODO: dohvatiti kategoriju prema :id te njezine kandidate i instruktore
-  const category = DUMMY_CATEGORIES[1];
-  const candidates = DUMMY_CANDIDATES.filter(
-    (candidate) => candidate.categoryId === category.id,
-  );
-  const instructors = DUMMY_INSTRUCTORS.filter(
-    (instructor) => instructor.categoryId === category.id,
-  );
+  const { id } = useParams();
+  const categoryId = Number(id);
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { user, token } = useAuth();
+  // kategorije mijenja samo djelatnik (design.md)
+  const canEdit = user?.role === "staff";
 
-  // TODO: dijalog za brisanje (true = vidi dizajn)
-  const isDeleteOpen = false;
-  // Primjer poruke kad API vrati 409:
-  const deleteError: string | undefined = undefined;
+  const { category, candidates, instructors, stats, status, error, retry } =
+    useCategory(categoryId);
 
-  const stats = [
-    { label: "Kandidata", value: candidates.length },
-    { label: "Instruktora", value: instructors.length },
-    {
-      label: "Položeni propisi",
-      value: candidates.filter((candidate) => candidate.theoryPassed).length,
-    },
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string>();
+
+  // Prikaz čeka samo ako kategorija još nije u storeu
+  if (!category) {
+    if (status === "loading")
+      return <LoadingState label="Učitavanje kategorije…" />;
+    if (status === "failed") {
+      return (
+        <section className="flex flex-col gap-4 sm:gap-6">
+          <BackLink to="/categories">Kategorije</BackLink>
+          <Alert
+            variant="error"
+            title="Kategorija se nije učitala"
+            onRetry={retry}
+          >
+            {error}
+          </Alert>
+        </section>
+      );
+    }
+    return (
+      <RecordNotFound
+        title="Kategorija ne postoji"
+        backTo="/categories"
+        backLabel="Natrag na kategorije"
+      />
+    );
+  }
+
+  function closeDeleteDialog() {
+    setIsDeleteOpen(false);
+    setDeleteError(undefined);
+  }
+
+  async function handleDelete() {
+    setIsDeleting(true);
+    setDeleteError(undefined);
+    const result = await dispatch(deleteCategory({ id: categoryId, token }));
+    if (deleteCategory.fulfilled.match(result)) {
+      // kategorija je već maknuta iz storea, popis se ne dohvaća ponovno
+      navigate("/categories", { replace: true });
+      return;
+    }
+    // najčešće 409: kategorija ima kandidate ili instruktore
+    setDeleteError(result.payload ?? "Kategorija nije obrisana.");
+    setIsDeleting(false);
+  }
+
+  const summary = [
+    { label: "Kandidata", value: stats.candidates },
+    { label: "Instruktora", value: stats.instructors },
+    { label: "Položeni propisi", value: stats.theoryPassed },
   ];
 
   return (
@@ -63,19 +108,22 @@ export default function CategoryView() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:flex">
-          <Link
-            to={`/categories/${category.id}/edit`}
-            className={buttonStyle("secondary")}
-          >
-            <PencilSquareIcon className="size-4" aria-hidden="true" />
-            Uredi
-          </Link>
-          <Button variant="secondary">
-            <TrashIcon className="size-4" aria-hidden="true" />
-            Obriši
-          </Button>
-        </div>
+        {/* Izmjene samo za djelatnika (čitanje je javno) */}
+        {canEdit && (
+          <div className="grid grid-cols-2 gap-3 sm:flex">
+            <Link
+              to={`/categories/${category.id}/edit`}
+              className={buttonStyle("secondary")}
+            >
+              <PencilSquareIcon className="size-4" aria-hidden="true" />
+              Uredi
+            </Link>
+            <Button variant="secondary" onClick={() => setIsDeleteOpen(true)}>
+              <TrashIcon className="size-4" aria-hidden="true" />
+              Obriši
+            </Button>
+          </div>
+        )}
       </header>
 
       <section className="rounded-lg border border-slate-200 bg-white shadow-sm">
@@ -83,14 +131,14 @@ export default function CategoryView() {
           Pregled
         </h2>
         <dl className="grid grid-cols-3 divide-x divide-slate-200">
-          {stats.map((stat) => (
+          {summary.map((item) => (
             <div
-              key={stat.label}
+              key={item.label}
               className="flex flex-col gap-1 px-4 py-4 sm:px-6"
             >
-              <dt className="text-xs text-slate-500">{stat.label}</dt>
+              <dt className="text-xs text-slate-500">{item.label}</dt>
               <dd className="text-2xl font-semibold text-slate-900 tabular-nums">
-                {stat.value}
+                {item.value}
               </dd>
             </div>
           ))}
@@ -109,8 +157,18 @@ export default function CategoryView() {
           </div>
         ) : (
           <>
-            <InstructorTable instructors={instructors} />
-            <InstructorCardList instructors={instructors} />
+            <InstructorTable
+              instructors={instructors}
+              onRowClick={(instructor) =>
+                navigate(`/instructors/${instructor.id}`)
+              }
+            />
+            <InstructorCardList
+              instructors={instructors}
+              onCardClick={(instructor) =>
+                navigate(`/instructors/${instructor.id}`)
+              }
+            />
           </>
         )}
       </div>
@@ -127,8 +185,18 @@ export default function CategoryView() {
           </div>
         ) : (
           <>
-            <CandidateTable candidates={candidates} />
-            <CandidateCardList candidates={candidates} />
+            <CandidateTable
+              candidates={candidates}
+              onRowClick={(candidate) =>
+                navigate(`/candidates/${candidate.id}`)
+              }
+            />
+            <CandidateCardList
+              candidates={candidates}
+              onCardClick={(candidate) =>
+                navigate(`/candidates/${candidate.id}`)
+              }
+            />
           </>
         )}
       </div>
@@ -138,9 +206,10 @@ export default function CategoryView() {
         title="Obrisati kategoriju?"
         confirmLabel="Obriši kategoriju"
         loadingLabel="Brisanje…"
+        isLoading={isDeleting}
         error={deleteError}
-        onConfirm={() => {}}
-        onClose={() => {}}
+        onConfirm={handleDelete}
+        onClose={closeDeleteDialog}
       >
         <p>
           Kategorija <strong className="text-slate-900">{category.code}</strong>{" "}

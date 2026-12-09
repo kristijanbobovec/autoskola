@@ -11,6 +11,8 @@ interface CategoryCounts {
 interface CategoryListArgs {
   categories: Array<Category>;
   counts?: Record<number, CategoryCounts>;
+  // kategorije mijenja samo djelatnik; ostalima su akcije skrivene
+  canEdit?: boolean;
   onDelete?: (category: Category) => void;
 }
 
@@ -21,6 +23,7 @@ const iconButton =
 export default function CategoryList({
   categories,
   counts = {},
+  canEdit = false,
   onDelete,
 }: CategoryListArgs) {
   return (
@@ -48,23 +51,25 @@ export default function CategoryList({
               )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
-              <Link
-                to={`/categories/${category.id}/edit`}
-                aria-label={`Uredi kategoriju ${category.code}`}
-                className={iconButton}
-              >
-                <PencilSquareIcon className="size-4" aria-hidden="true" />
-              </Link>
-              <button
-                type="button"
-                aria-label={`Obriši kategoriju ${category.code}`}
-                onClick={() => onDelete?.(category)}
-                className={`${iconButton} hover:text-red-700`}
-              >
-                <TrashIcon className="size-4" aria-hidden="true" />
-              </button>
-            </div>
+            {canEdit && (
+              <div className="flex shrink-0 items-center gap-1">
+                <Link
+                  to={`/categories/${category.id}/edit`}
+                  aria-label={`Uredi kategoriju ${category.code}`}
+                  className={iconButton}
+                >
+                  <PencilSquareIcon className="size-4" aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  aria-label={`Obriši kategoriju ${category.code}`}
+                  onClick={() => onDelete?.(category)}
+                  className={`${iconButton} hover:text-red-700`}
+                >
+                  <TrashIcon className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </li>
         );
       })}

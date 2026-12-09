@@ -1,5 +1,5 @@
 import type { Candidate, CreateCandidateDto } from "../types/Candidate";
-import type { Category } from "../types/Category";
+import type { Category, CreateCategoryDto } from "../types/Category";
 import type { CreateInstructorDto, Instructor } from "../types/Instructor";
 import type { Lesson } from "../types/Lesson";
 import type { User } from "../types/User";
@@ -153,3 +153,30 @@ function deleteInstructor(id: number, token: string | null) {
 }
 
 export { createInstructor, updateInstructor, deleteInstructor };
+
+function createCategory(data: CreateCategoryDto, token: string | null) {
+  return request<Category>("/categories", {
+    method: "POST",
+    body: data,
+    token,
+  });
+}
+
+function updateCategory(
+  id: number,
+  data: CreateCategoryDto,
+  token: string | null,
+) {
+  return request<Category>(`/categories/${id}`, {
+    method: "PUT",
+    body: data,
+    token,
+  });
+}
+
+// 409 ako kategorija ima kandidate ili instruktore
+function deleteCategory(id: number, token: string | null) {
+  return request<null>(`/categories/${id}`, { method: "DELETE", token });
+}
+
+export { createCategory, updateCategory, deleteCategory };
