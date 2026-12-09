@@ -9,6 +9,8 @@ interface LessonCardListArgs {
   lessons: Array<Lesson>;
   onComplete?: (lesson: Lesson) => void;
   onCancel?: (lesson: Lesson) => void;
+  // gostu se radnje ne prikazuju (design.md)
+  showActions?: boolean;
 }
 
 // Prikaz ispod lg umjesto tablice
@@ -16,6 +18,7 @@ export default function LessonCardList({
   lessons,
   onComplete,
   onCancel,
+  showActions = true,
 }: LessonCardListArgs) {
   return (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
@@ -78,19 +81,21 @@ export default function LessonCardList({
             <p className="text-sm text-slate-500">{lesson.note}</p>
           )}
 
-          <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-            <LessonStatusActions
-              lesson={lesson}
-              onComplete={onComplete}
-              onCancel={onCancel}
-            />
-            <Link
-              to={`/lessons/${lesson.id}/edit`}
-              className="ml-auto text-sm font-medium text-blue-700 hover:underline"
-            >
-              Uredi
-            </Link>
-          </div>
+          {showActions && (
+            <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <LessonStatusActions
+                lesson={lesson}
+                onComplete={onComplete}
+                onCancel={onCancel}
+              />
+              <Link
+                to={`/lessons/${lesson.id}/edit`}
+                className="ml-auto text-sm font-medium text-blue-700 hover:underline"
+              >
+                Uredi
+              </Link>
+            </div>
+          )}
         </li>
       ))}
     </ul>

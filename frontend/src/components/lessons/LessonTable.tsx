@@ -15,6 +15,8 @@ interface LessonTableArgs {
   onSort?: (field: string) => void;
   onComplete?: (lesson: Lesson) => void;
   onCancel?: (lesson: Lesson) => void;
+  // gostu se stupac s radnjama ne prikazuje (design.md)
+  showActions?: boolean;
   children?: React.ReactNode; // podnožje, npr. <Pagination />
 }
 
@@ -26,6 +28,7 @@ export default function LessonTable({
   onSort,
   onComplete,
   onCancel,
+  showActions = true,
   children,
 }: LessonTableArgs) {
   return (
@@ -45,12 +48,14 @@ export default function LessonTable({
                 {column.label}
               </SortableHeader>
             ))}
-            <th
-              scope="col"
-              className="w-64 px-4 text-right text-xs font-semibold tracking-wider text-slate-600 uppercase"
-            >
-              Radnje
-            </th>
+            {showActions && (
+              <th
+                scope="col"
+                className="w-64 px-4 text-right text-xs font-semibold tracking-wider text-slate-600 uppercase"
+              >
+                Radnje
+              </th>
+            )}
           </tr>
         </thead>
 
@@ -102,22 +107,24 @@ export default function LessonTable({
               <td className="px-4">
                 <Badge status={lesson.status ?? "scheduled"} />
               </td>
-              <td className="px-4">
-                <div className="flex items-center justify-end gap-2">
-                  <LessonStatusActions
-                    lesson={lesson}
-                    onComplete={onComplete}
-                    onCancel={onCancel}
-                  />
-                  <Link
-                    to={`/lessons/${lesson.id}/edit`}
-                    aria-label="Uredi vožnju"
-                    className="inline-flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                  >
-                    <PencilSquareIcon className="size-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </td>
+              {showActions && (
+                <td className="px-4">
+                  <div className="flex items-center justify-end gap-2">
+                    <LessonStatusActions
+                      lesson={lesson}
+                      onComplete={onComplete}
+                      onCancel={onCancel}
+                    />
+                    <Link
+                      to={`/lessons/${lesson.id}/edit`}
+                      aria-label="Uredi vožnju"
+                      className="inline-flex size-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                    >
+                      <PencilSquareIcon className="size-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

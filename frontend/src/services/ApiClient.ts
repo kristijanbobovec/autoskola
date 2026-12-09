@@ -1,6 +1,6 @@
 import type { Candidate, CreateCandidateDto } from "../types/Candidate";
 import type { Category } from "../types/Category";
-import type { Instructor } from "../types/Instructor";
+import type { CreateInstructorDto, Instructor } from "../types/Instructor";
 import type { Lesson } from "../types/Lesson";
 import type { User } from "../types/User";
 
@@ -125,3 +125,31 @@ export {
   updateCandidate,
   deleteCandidate,
 };
+
+function createInstructor(data: CreateInstructorDto, token: string | null) {
+  return request<Instructor>("/instructors", {
+    method: "POST",
+    body: data,
+    token,
+  });
+}
+
+// PUT zamjenjuje cijeli zapis: izostavljena opcionalna polja se brišu
+function updateInstructor(
+  id: number,
+  data: CreateInstructorDto,
+  token: string | null,
+) {
+  return request<Instructor>(`/instructors/${id}`, {
+    method: "PUT",
+    body: data,
+    token,
+  });
+}
+
+// 409 ako instruktor ima kandidate ili vožnje
+function deleteInstructor(id: number, token: string | null) {
+  return request<null>(`/instructors/${id}`, { method: "DELETE", token });
+}
+
+export { createInstructor, updateInstructor, deleteInstructor };
