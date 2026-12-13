@@ -11,6 +11,7 @@ import { useCandidatesData } from "../hooks/useCandidatesData";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { createCandidate, updateCandidate } from "../store/candidatesSlice";
 import { selectCandidateById } from "../store/candidatesSelectors";
+import { dateInputValue } from "../logic/formatDate";
 import { notify } from "../utils/notify";
 import {
   candidateFromForm,
@@ -24,7 +25,7 @@ interface CandidateFormPageArgs {
 }
 
 function today() {
-  return new Date().toISOString().slice(0, 10);
+  return dateInputValue(new Date());
 }
 
 // /candidates/new i /candidates/:id/edit
