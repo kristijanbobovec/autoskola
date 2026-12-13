@@ -21,10 +21,6 @@ import LessonFormPage from "./pages/LessonFormPage";
 import Categories from "./pages/Categories";
 import CategoryView from "./pages/CategoryView";
 import CategoryFormPage from "./pages/CategoryFormPage";
-
-// Deklarativni router (bez loadera/actions): podaci idu kroz Redux (store/), prijava kroz Context.
-// Pristup (design.md): čitanje je javno; kandidate i vožnje mijenja prijavljeni
-// korisnik, a instruktore i kategorije samo djelatnik (staff).
 export default function App() {
   return (
     <Provider store={store}>

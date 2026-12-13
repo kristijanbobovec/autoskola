@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+/* u sloju base, da Tailwind klase na toastovima nadjačaju zadani izgled */
+@import "react-toastify/ReactToastify.css" layer(base);
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;

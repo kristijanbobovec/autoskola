@@ -6,7 +6,7 @@ import {
 import * as ApiClient from "../services/ApiClient";
 import type { Candidate, CreateCandidateDto } from "../types/Candidate";
 import type { SortState, TheoryFilter } from "../types/types";
-import { errorMessage } from "../utils/errorMessage";
+import { errorMessage } from "../logic/errorMessage";
 import type { FetchStatus } from "./types";
 import type { RootState } from "./store";
 

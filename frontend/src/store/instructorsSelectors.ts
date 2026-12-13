@@ -5,7 +5,7 @@ import {
   paginate,
   sortBy,
   type SortValue,
-} from "../utils/listUtils";
+} from "../logic/listUtils";
 import { selectCandidates } from "./candidatesSelectors";
 import type { RootState } from "./store";
 

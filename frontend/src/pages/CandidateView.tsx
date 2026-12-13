@@ -21,7 +21,9 @@ import { useAuth } from "../context/AuthContext";
 import { useCandidate } from "../hooks/useCandidate";
 import { useAppDispatch } from "../store/hooks";
 import { deleteCandidate } from "../store/candidatesSlice";
-import { calculateAge, formatDate } from "../utils/formatDate";
+import { calculateAge, formatDate } from "../logic/formatDate";
+import { notify } from "../utils/notify";
+import { deletedLessonsText } from "../logic/plural";
 
 const linkStyle = "text-blue-700 hover:underline";
 
@@ -80,6 +82,10 @@ export default function CandidateView() {
     const result = await dispatch(deleteCandidate({ id: candidateId, token }));
     if (deleteCandidate.fulfilled.match(result)) {
       // kandidat je već maknut iz storea, popis se ne dohvaća ponovno
+      notify.success(
+        "Kandidat je obrisan.",
+        deletedLessonsText(lessons.length),
+      );
       navigate("/candidates", { replace: true });
       return;
     }
@@ -213,7 +219,12 @@ export default function CandidateView() {
         summary={summary}
         action={
           user && (
-            <Link to="/lessons/new" className={buttonStyle("secondary", "sm")}>
+            <Link
+              to="/lessons/new"
+              // obrazac vožnje predodabire kandidata iz state-a rute
+              state={{ candidateId: candidate.id }}
+              className={buttonStyle("secondary", "sm")}
+            >
               <PlusIcon className="size-4" aria-hidden="true" />
               Zakaži vožnju
             </Link>

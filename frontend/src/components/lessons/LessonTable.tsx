@@ -6,8 +6,8 @@ import LessonStatusActions from "./LessonStatusActions";
 import { lessonSortFields } from "../../config/config";
 import type { Lesson } from "../../types/Lesson";
 import type { SortState } from "../../types/types";
-import { formatDate } from "../../utils/formatDate";
-import { lessonEndTime } from "../../utils/lessonTime";
+import { formatDate } from "../../logic/formatDate";
+import { lessonEndTime } from "../../logic/lessonTime";
 
 interface LessonTableArgs {
   lessons: Array<Lesson>;

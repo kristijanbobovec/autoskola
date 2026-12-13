@@ -1,12 +1,11 @@
+import type { RootState } from "./store";
 import { createSelector } from "@reduxjs/toolkit";
-import { sortBy } from "../utils/listUtils";
+import { sortBy } from "../logic/listUtils";
 import { selectCandidates } from "./candidatesSelectors";
 import { selectInstructors } from "./instructorsSelectors";
-import type { RootState } from "./store";
 
 const selectRawCategories = (state: RootState) => state.categories.items;
 
-// Malo zapisa, pa nema filtara ni straničenja: samo poredak po oznaci
 export const selectSortedCategories = createSelector(
   [selectRawCategories],
   (categories) => sortBy(categories, [(c) => c.code], "asc"),
@@ -17,7 +16,6 @@ export interface CategoryCounts {
   instructors: number;
 }
 
-// Brojevi uz svaku kategoriju u popisu (umjesto zasebnog zahtjeva po kategoriji)
 export const selectCategoryCounts = createSelector(
   [selectRawCategories, selectCandidates, selectInstructors],
   (categories, candidates, instructors): Record<number, CategoryCounts> =>
@@ -39,7 +37,6 @@ export const selectCategoryById = createSelector(
   (categories, id) => categories.find((category) => category.id === id),
 );
 
-// Kandidati upisani u kategoriju, po prezimenu
 export const selectCategoryCandidates = createSelector(
   [selectCandidates, (_: RootState, id: number) => id],
   (candidates, id) =>
@@ -50,12 +47,11 @@ export const selectCategoryCandidates = createSelector(
     ),
 );
 
-// Instruktori koji poučavaju kategoriju, po prezimenu
 export const selectCategoryInstructors = createSelector(
   [selectInstructors, (_: RootState, id: number) => id],
   (instructors, id) =>
     sortBy(
-      instructors.filter((instructor) => instructor.categoryId === id),
+      instructors.filter((i) => i.categoryId === id),
       [(i) => i.lastName, (i) => i.firstName],
       "asc",
     ),
@@ -67,7 +63,6 @@ export interface CategoryStats {
   theoryPassed: number;
 }
 
-// Brojevi za karticu "Pregled" na detalju kategorije
 export const selectCategoryStats = createSelector(
   [selectCategoryCandidates, selectCategoryInstructors],
   (candidates, instructors): CategoryStats => ({

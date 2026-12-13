@@ -11,12 +11,13 @@ import { useCandidatesData } from "../hooks/useCandidatesData";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { createCandidate, updateCandidate } from "../store/candidatesSlice";
 import { selectCandidateById } from "../store/candidatesSelectors";
+import { notify } from "../utils/notify";
 import {
   candidateFromForm,
   nextCandidateNumber,
   validateCandidate,
   type CandidateErrors,
-} from "../utils/candidateValidation";
+} from "../logic/candidateValidation";
 
 interface CandidateFormPageArgs {
   mode: "create" | "edit";
@@ -78,6 +79,7 @@ export default function CandidateFormPage({ mode }: CandidateFormPageArgs) {
       createCandidate.fulfilled.match(result) ||
       updateCandidate.fulfilled.match(result)
     ) {
+      notify.success("Kandidat je spremljen.");
       navigate(`/candidates/${result.payload.id}`, { replace: true });
       return;
     }

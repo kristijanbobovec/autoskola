@@ -16,6 +16,7 @@ import CandidateCardList from "../components/candidates/CandidateCardList";
 import CandidateListSkeleton from "../components/candidates/CandidateListSkeleton";
 import Pagination from "../components/table/Pagination";
 import PaginationSummary from "../components/table/PaginationSummary";
+import { useAuth } from "../context/AuthContext";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { useCandidatesData } from "../hooks/useCandidatesData";
 import {
@@ -38,6 +39,9 @@ import {
 export default function Candidates() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  // kandidate mijenja svaki prijavljeni korisnik; gostu su akcije skrivene
+  const canEdit = Boolean(user);
 
   const list = useAppSelector(selectCandidateList);
   const pageResult = useAppSelector(selectCandidatesPage);
@@ -91,10 +95,12 @@ export default function Candidates() {
               title="Još nema kandidata"
               description="Upisani kandidati prikazat će se ovdje."
             >
-              <Link to="/candidates/new" className={buttonStyle("primary")}>
-                <PlusIcon className="size-4" aria-hidden="true" />
-                Novi kandidat
-              </Link>
+              {canEdit && (
+                <Link to="/candidates/new" className={buttonStyle("primary")}>
+                  <PlusIcon className="size-4" aria-hidden="true" />
+                  Novi kandidat
+                </Link>
+              )}
             </EmptyState>
           )}
         </div>
@@ -129,13 +135,16 @@ export default function Candidates() {
         title="Kandidati"
         subtitle="Evidencija upisanih kandidata, njihovih instruktora i statusa propisa."
       >
-        <Link
-          to="/candidates/new"
-          className={`${buttonStyle("primary")} w-full sm:w-auto`}
-        >
-          <PlusIcon className="size-4" strokeWidth={2} aria-hidden="true" />
-          Novi kandidat
-        </Link>
+        {/* Akcije za izmjenu vidi samo prijavljeni korisnik */}
+        {canEdit && (
+          <Link
+            to="/candidates/new"
+            className={`${buttonStyle("primary")} w-full sm:w-auto`}
+          >
+            <PlusIcon className="size-4" strokeWidth={2} aria-hidden="true" />
+            Novi kandidat
+          </Link>
+        )}
       </PageHeader>
 
       <CandidateFilters

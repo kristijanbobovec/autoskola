@@ -2,8 +2,8 @@ import { Link } from "react-router";
 import Badge from "../Badge";
 import LessonStatusActions from "./LessonStatusActions";
 import type { Lesson } from "../../types/Lesson";
-import { formatDate } from "../../utils/formatDate";
-import { lessonEndTime } from "../../utils/lessonTime";
+import { formatDate } from "../../logic/formatDate";
+import { lessonEndTime } from "../../logic/lessonTime";
 
 interface LessonCardListArgs {
   lessons: Array<Lesson>;

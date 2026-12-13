@@ -11,11 +11,12 @@ import { useInstructorsData } from "../hooks/useInstructorsData";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { createInstructor, updateInstructor } from "../store/instructorsSlice";
 import { selectInstructorById } from "../store/instructorsSelectors";
+import { notify } from "../utils/notify";
 import {
   instructorFromForm,
   validateInstructor,
   type InstructorErrors,
-} from "../utils/instructorValidation";
+} from "../logic/instructorValidation";
 
 interface InstructorFormPageArgs {
   mode: "create" | "edit";
@@ -72,6 +73,7 @@ export default function InstructorFormPage({ mode }: InstructorFormPageArgs) {
       createInstructor.fulfilled.match(result) ||
       updateInstructor.fulfilled.match(result)
     ) {
+      notify.success("Instruktor je spremljen.");
       navigate(`/instructors/${result.payload.id}`, { replace: true });
       return;
     }

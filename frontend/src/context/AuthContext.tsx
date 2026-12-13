@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import * as ApiClient from "../services/ApiClient.ts";
 import type { User } from "../types/User";
+import { notify } from "../utils/notify";
 
 const TOKEN_KEY = "token";
 const USER_KEY = "user";
@@ -10,6 +11,8 @@ interface AuthContextType {
   token: string | null;
   // true dok se spremljeni token provjerava preko GET /me
   loading: boolean;
+  // true nakon odjave zbog isteklog tokena (prikazuje poruku na prijavi)
+  sessionExpired: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
@@ -34,12 +37,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(() =>
     Boolean(localStorage.getItem(TOKEN_KEY)),
   );
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   function saveSession({ token, user }: ApiClient.AuthResponse) {
     localStorage.setItem(TOKEN_KEY, token);
     localStorage.setItem(USER_KEY, JSON.stringify(user));
     setToken(token);
     setUser(user);
+    setSessionExpired(false);
   }
 
   function logout() {
@@ -47,7 +52,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.removeItem(USER_KEY);
     setToken(null);
     setUser(null);
+    setSessionExpired(false);
   }
+
+  // Istekao token na bilo kojem zahtjevu (ApiClient javlja događajem):
+  // odjava i poruka, da korisnik ne ostane "prijavljen" s mrtvim tokenom
+  useEffect(() => {
+    function handleExpired() {
+      if (!localStorage.getItem(TOKEN_KEY)) return;
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      setToken(null);
+      setUser(null);
+      setSessionExpired(true);
+      notify.info("Sesija je istekla", "Prijavite se ponovno.");
+    }
+
+    window.addEventListener(ApiClient.SESSION_EXPIRED_EVENT, handleExpired);
+    return () =>
+      window.removeEventListener(
+        ApiClient.SESSION_EXPIRED_EVENT,
+        handleExpired,
+      );
+  }, []);
 
   // Pri pokretanju provjeri je li spremljeni token još valjan (401 → odjava)
   useEffect(() => {
@@ -61,15 +88,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem(USER_KEY, JSON.stringify(me));
         setUser(me);
       })
-      .catch((error) => {
-        if (ignore) return;
-        // samo neispravan/istekao token odjavljuje; pad mreže zadržava sesiju
-        if (error instanceof ApiClient.ApiError && error.status === 401) {
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
-          setToken(null);
-          setUser(null);
-        }
+      .catch(() => {
+        // Neispravan ili istekao token odjavljuje kroz SESSION_EXPIRED_EVENT
+        // (gore); pad mreže zadržava sesiju, pa ovdje nema što raditi.
       })
       .finally(() => {
         if (!ignore) setLoading(false);
@@ -91,7 +112,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading, login, register, logout }}
+      value={{
+        user,
+        token,
+        loading,
+        sessionExpired,
+        login,
+        register,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>

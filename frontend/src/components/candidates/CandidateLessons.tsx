@@ -2,8 +2,8 @@ import { CalendarDaysIcon } from "@heroicons/react/24/outline";
 import Badge from "../Badge";
 import EmptyState from "../EmptyState";
 import type { Lesson } from "../../types/Lesson";
-import { formatDate } from "../../utils/formatDate";
-import { formatMinutes, lessonEndTime } from "../../utils/lessonTime";
+import { formatDate } from "../../logic/formatDate";
+import { formatMinutes, lessonEndTime } from "../../logic/lessonTime";
 
 export interface LessonSummary {
   completed: number;

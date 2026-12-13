@@ -1,36 +1,97 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
 import {
   CalendarDaysIcon,
   PencilSquareIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
 import { buttonStyle } from "../components/buttonStyle";
+import Alert from "../components/Alert";
 import Badge from "../components/Badge";
 import BackLink from "../components/BackLink";
 import Button from "../components/Button";
 import CategoryBadge from "../components/CategoryBadge";
 import ConfirmDialog from "../components/ConfirmDialog";
 import DetailCard, { type DetailRecord } from "../components/DetailCard";
+import LoadingState from "../components/LoadingState";
+import RecordNotFound from "../components/RecordNotFound";
 import LessonStatusActions from "../components/lessons/LessonStatusActions";
-import { DUMMY_LESSONS } from "../data/dummy";
-import { formatDate } from "../utils/formatDate";
-import { formatMinutes, lessonEndTime } from "../utils/lessonTime";
+import { useAuth } from "../context/AuthContext";
+import { useLessonActions } from "../hooks/useLessonActions";
+import { useLessonsData } from "../hooks/useLessonsData";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { deleteLesson } from "../store/lessonsSlice";
+import { selectLessonById } from "../store/lessonsSelectors";
+import { formatDate } from "../logic/formatDate";
+import { formatMinutes, lessonEndTime } from "../logic/lessonTime";
+import { notify } from "../utils/notify";
 
 const linkStyle = "text-blue-700 hover:underline";
 
-// Ako vožnja ne postoji:
-// <RecordNotFound title="Vožnja ne postoji" backTo="/lessons" backLabel="Natrag na vožnje" icon={CalendarDaysIcon} />
 export default function LessonView() {
-  // TODO: dohvatiti vožnju prema :id iz URL-a
-  const lesson = DUMMY_LESSONS[3];
+  const { id } = useParams();
+  const lessonId = Number(id);
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { user, token } = useAuth();
+  // vožnje mijenja svaki prijavljeni korisnik (čitanje je javno)
+  const canEdit = Boolean(user);
+  const { complete, cancel } = useLessonActions();
 
-  // TODO: dijalog za brisanje (true = vidi dizajn)
-  const isDeleteOpen = false;
+  const { status: fetchStatus, error, retry } = useLessonsData();
+  const lesson = useAppSelector((state) => selectLessonById(state, lessonId));
+
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string>();
+
+  // Prikaz čeka samo ako vožnja još nije u storeu
+  if (!lesson) {
+    if (fetchStatus === "loading")
+      return <LoadingState label="Učitavanje vožnje…" />;
+    if (fetchStatus === "failed") {
+      return (
+        <section className="flex flex-col gap-4 sm:gap-6">
+          <BackLink to="/lessons">Vožnje</BackLink>
+          <Alert variant="error" title="Vožnja se nije učitala" onRetry={retry}>
+            {error}
+          </Alert>
+        </section>
+      );
+    }
+    return (
+      <RecordNotFound
+        title="Vožnja ne postoji"
+        backTo="/lessons"
+        backLabel="Natrag na vožnje"
+        icon={CalendarDaysIcon}
+      />
+    );
+  }
 
   const { candidate, instructor } = lesson;
   const status = lesson.status ?? "scheduled";
   const endTime = lessonEndTime(lesson.startTime, lesson.durationMinutes);
   const category = candidate?.category ?? instructor?.category;
+
+  function closeDeleteDialog() {
+    setIsDeleteOpen(false);
+    setDeleteError(undefined);
+  }
+
+  async function handleDelete() {
+    setIsDeleting(true);
+    setDeleteError(undefined);
+    const result = await dispatch(deleteLesson({ id: lessonId, token }));
+    if (deleteLesson.fulfilled.match(result)) {
+      // vožnja je već maknuta iz storea, popis se ne dohvaća ponovno
+      notify.success("Vožnja je obrisana.");
+      navigate("/lessons", { replace: true });
+      return;
+    }
+    setDeleteError(result.payload ?? "Vožnja nije obrisana.");
+    setIsDeleting(false);
+  }
 
   const term: Array<DetailRecord> = [
     {
@@ -126,23 +187,29 @@ export default function LessonView() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          {/* Prijelazi statusa: samo dok je vožnja zakazana */}
-          <LessonStatusActions lesson={lesson} />
-          <div className="grid grid-cols-2 gap-3 sm:flex">
-            <Link
-              to={`/lessons/${lesson.id}/edit`}
-              className={buttonStyle("secondary")}
-            >
-              <PencilSquareIcon className="size-4" aria-hidden="true" />
-              Uredi
-            </Link>
-            <Button variant="secondary">
-              <TrashIcon className="size-4" aria-hidden="true" />
-              Obriši
-            </Button>
+        {canEdit && (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            {/* Prijelazi statusa: samo dok je vožnja zakazana */}
+            <LessonStatusActions
+              lesson={lesson}
+              onComplete={complete}
+              onCancel={cancel}
+            />
+            <div className="grid grid-cols-2 gap-3 sm:flex">
+              <Link
+                to={`/lessons/${lesson.id}/edit`}
+                className={buttonStyle("secondary")}
+              >
+                <PencilSquareIcon className="size-4" aria-hidden="true" />
+                Uredi
+              </Link>
+              <Button variant="secondary" onClick={() => setIsDeleteOpen(true)}>
+                <TrashIcon className="size-4" aria-hidden="true" />
+                Obriši
+              </Button>
+            </div>
           </div>
-        </div>
+        )}
       </header>
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
@@ -155,8 +222,10 @@ export default function LessonView() {
         title="Obrisati vožnju?"
         confirmLabel="Obriši vožnju"
         loadingLabel="Brisanje…"
-        onConfirm={() => {}}
-        onClose={() => {}}
+        isLoading={isDeleting}
+        error={deleteError}
+        onConfirm={handleDelete}
+        onClose={closeDeleteDialog}
       >
         <p>
           Vožnja{" "}

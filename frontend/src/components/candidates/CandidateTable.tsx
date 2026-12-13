@@ -6,7 +6,7 @@ import SortableHeader from "../table/SortableHeader";
 import { candidateSortFields } from "../../config/config";
 import type { Candidate } from "../../types/Candidate";
 import type { SortState } from "../../types/types";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../logic/formatDate";
 
 interface CandidateTableArgs {
   candidates: Array<Candidate>;

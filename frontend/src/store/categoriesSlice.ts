@@ -1,9 +1,9 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import * as ApiClient from "../services/ApiClient";
 import type { Category, CreateCategoryDto } from "../types/Category";
-import { errorMessage } from "../utils/errorMessage";
 import type { FetchStatus } from "./types";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "./store";
+import * as ApiClient from "../services/ApiClient";
+import { errorMessage } from "../logic/errorMessage";
 
 interface CategoriesState {
   items: Array<Category>;
@@ -11,7 +11,10 @@ interface CategoriesState {
   error?: string;
 }
 
-const initialState: CategoriesState = { items: [], status: "idle" };
+const initialState: CategoriesState = {
+  items: [],
+  status: "idle",
+};
 
 export const fetchCategories = createAsyncThunk<
   Array<Category>,
@@ -26,7 +29,6 @@ export const fetchCategories = createAsyncThunk<
       return rejectWithValue(errorMessage(error));
     }
   },
-  // dohvati samo jednom (ili ponovno nakon greške)
   {
     condition: (_, { getState }) => {
       const { status } = getState().categories;
@@ -40,7 +42,6 @@ interface ThunkError {
   fields?: Record<string, string>;
 }
 
-// POST /categories; odgovor (s id-jem) dodaje se u postojeći popis
 export const createCategory = createAsyncThunk<
   Category,
   { data: CreateCategoryDto; token: string | null },
@@ -56,7 +57,6 @@ export const createCategory = createAsyncThunk<
   }
 });
 
-// PUT /categories/:id; odgovor zamjenjuje postojeći zapis u popisu
 export const updateCategory = createAsyncThunk<
   Category,
   { id: number; data: CreateCategoryDto; token: string | null },
@@ -72,7 +72,6 @@ export const updateCategory = createAsyncThunk<
   }
 });
 
-// DELETE /categories/:id; poslužitelj vraća 409 ako ima povezane zapise
 export const deleteCategory = createAsyncThunk<
   number,
   { id: number; token: string | null },

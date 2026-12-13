@@ -1,3 +1,4 @@
+import { useCategoriesData } from "./useCategoriesData";
 import { useAppSelector } from "../store/hooks";
 import {
   selectCategoryById,
@@ -5,10 +6,7 @@ import {
   selectCategoryInstructors,
   selectCategoryStats,
 } from "../store/categoriesSelectors";
-import { useCategoriesData } from "./useCategoriesData";
 
-// Jedna kategorija, njezini kandidati i instruktori te brojevi.
-// Ako su popisi već učitani, ništa se ne dohvaća ponovno.
 export function useCategory(id: number) {
   const { status, error, retry } = useCategoriesData();
 

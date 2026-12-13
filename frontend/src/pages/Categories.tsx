@@ -9,24 +9,25 @@ import EmptyState from "../components/EmptyState";
 import LoadingState from "../components/LoadingState";
 import CategoryList from "../components/categories/CategoryList";
 import { useAuth } from "../context/AuthContext";
-import { useCategoriesData } from "../hooks/useCategoriesData";
+import type { Category } from "../types/Category";
+import { notify } from "../utils/notify";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { deleteCategory } from "../store/categoriesSlice";
 import {
   selectCategoryCounts,
   selectSortedCategories,
 } from "../store/categoriesSelectors";
-import type { Category } from "../types/Category";
+import { useCategoriesData } from "../hooks/useCategoriesData";
+import { deleteCategory } from "../store/categoriesSlice";
 
 export default function Categories() {
-  const dispatch = useAppDispatch();
   const { user, token } = useAuth();
   // kategorije mijenja samo djelatnik (design.md)
   const canEdit = user?.role === "staff";
 
+  const dispatch = useAppDispatch();
+
   const categories = useAppSelector(selectSortedCategories);
   const counts = useAppSelector(selectCategoryCounts);
-  // dohvaća samo ako podaci još nisu u storeu
   const { status, error, retry } = useCategoriesData();
 
   const [toDelete, setToDelete] = useState<Category>();
@@ -45,10 +46,10 @@ export default function Categories() {
     const result = await dispatch(deleteCategory({ id: toDelete.id, token }));
     setIsDeleting(false);
     if (deleteCategory.fulfilled.match(result)) {
+      notify.success("Kategorija je obrisana.");
       closeDeleteDialog();
       return;
     }
-    // najčešće 409: kategorija ima kandidate ili instruktore
     setDeleteError(result.payload ?? "Kategorija nije obrisana.");
   }
 

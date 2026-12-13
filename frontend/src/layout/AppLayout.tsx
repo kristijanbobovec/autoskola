@@ -1,5 +1,6 @@
 import { Outlet } from "react-router";
 import Navigation from "../components/Navigation";
+import Toasts from "../components/Toasts";
 import { useAuth } from "../context/AuthContext";
 
 export default function AppLayout() {
@@ -9,6 +10,7 @@ export default function AppLayout() {
     <>
       <Navigation user={user ?? undefined} onLogout={logout} />
       <Outlet />
+      <Toasts />
     </>
   );
 }

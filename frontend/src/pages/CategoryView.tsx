@@ -19,19 +19,19 @@ import CandidateCardList from "../components/candidates/CandidateCardList";
 import InstructorTable from "../components/instructors/InstructorTable";
 import InstructorCardList from "../components/instructors/InstructorCardList";
 import { useAuth } from "../context/AuthContext";
-import { useCategory } from "../hooks/useCategory";
+import { notify } from "../utils/notify";
 import { useAppDispatch } from "../store/hooks";
+import { useCategory } from "../hooks/useCategory";
 import { deleteCategory } from "../store/categoriesSlice";
 
 export default function CategoryView() {
   const { id } = useParams();
   const categoryId = Number(id);
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
   const { user, token } = useAuth();
   // kategorije mijenja samo djelatnik (design.md)
   const canEdit = user?.role === "staff";
-
+  const dispatch = useAppDispatch();
   const { category, candidates, instructors, stats, status, error, retry } =
     useCategory(categoryId);
 
@@ -76,11 +76,10 @@ export default function CategoryView() {
     setDeleteError(undefined);
     const result = await dispatch(deleteCategory({ id: categoryId, token }));
     if (deleteCategory.fulfilled.match(result)) {
-      // kategorija je već maknuta iz storea, popis se ne dohvaća ponovno
+      notify.success("Kategorija je obrisana.");
       navigate("/categories", { replace: true });
       return;
     }
-    // najčešće 409: kategorija ima kandidate ili instruktore
     setDeleteError(result.payload ?? "Kategorija nije obrisana.");
     setIsDeleting(false);
   }

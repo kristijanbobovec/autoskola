@@ -23,8 +23,10 @@ import LessonTable from "../components/lessons/LessonTable";
 import LessonCardList from "../components/lessons/LessonCardList";
 import { useAuth } from "../context/AuthContext";
 import { useInstructor } from "../hooks/useInstructor";
+import { useLessonActions } from "../hooks/useLessonActions";
 import { useAppDispatch } from "../store/hooks";
 import { deleteInstructor } from "../store/instructorsSlice";
+import { notify } from "../utils/notify";
 
 const linkStyle = "text-blue-700 hover:underline";
 
@@ -39,6 +41,8 @@ export default function InstructorView() {
 
   const { instructor, candidates, lessons, stats, status, error, retry } =
     useInstructor(instructorId);
+  // prijelazi statusa na popisu vožnji ovog instruktora
+  const { complete: completeLesson, cancel: cancelLesson } = useLessonActions();
 
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -87,6 +91,7 @@ export default function InstructorView() {
     );
     if (deleteInstructor.fulfilled.match(result)) {
       // instruktor je već maknut iz storea, popis se ne dohvaća ponovno
+      notify.success("Instruktor je obrisan.");
       navigate("/instructors", { replace: true });
       return;
     }
@@ -229,8 +234,18 @@ export default function InstructorView() {
           </div>
         ) : (
           <>
-            <LessonTable lessons={lessons} showActions={Boolean(user)} />
-            <LessonCardList lessons={lessons} showActions={Boolean(user)} />
+            <LessonTable
+              lessons={lessons}
+              showActions={Boolean(user)}
+              onComplete={completeLesson}
+              onCancel={cancelLesson}
+            />
+            <LessonCardList
+              lessons={lessons}
+              showActions={Boolean(user)}
+              onComplete={completeLesson}
+              onCancel={cancelLesson}
+            />
           </>
         )}
       </div>

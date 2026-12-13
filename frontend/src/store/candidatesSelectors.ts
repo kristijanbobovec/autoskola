@@ -5,7 +5,7 @@ import {
   paginate,
   sortBy,
   type SortValue,
-} from "../utils/listUtils";
+} from "../logic/listUtils";
 import type { RootState } from "./store";
 
 const selectRawCandidates = (state: RootState) => state.candidates.items;

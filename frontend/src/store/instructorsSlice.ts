@@ -6,7 +6,7 @@ import {
 import * as ApiClient from "../services/ApiClient";
 import type { CreateInstructorDto, Instructor } from "../types/Instructor";
 import type { SortState } from "../types/types";
-import { errorMessage } from "../utils/errorMessage";
+import { errorMessage } from "../logic/errorMessage";
 import type { FetchStatus } from "./types";
 import type { RootState } from "./store";
 

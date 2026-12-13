@@ -12,7 +12,7 @@ import FormField from "../components/form/FormField";
 import Input from "../components/form/Input";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../services/ApiClient";
-import { errorMessage } from "../utils/errorMessage";
+import { errorMessage } from "../logic/errorMessage";
 
 interface RegisterValues {
   name: string;

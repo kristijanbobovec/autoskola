@@ -3,7 +3,7 @@ import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import Badge from "../Badge";
 import CategoryBadge from "../CategoryBadge";
 import type { Candidate } from "../../types/Candidate";
-import { formatDate } from "../../utils/formatDate";
+import { formatDate } from "../../logic/formatDate";
 
 interface CandidateCardListArgs {
   candidates: Array<Candidate>;

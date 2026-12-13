@@ -8,18 +8,28 @@ import { lessonDurations } from "../../config/config";
 import type { Candidate } from "../../types/Candidate";
 import type { Instructor } from "../../types/Instructor";
 import type { Lesson } from "../../types/Lesson";
-import { dateInputValue } from "../../utils/formatDate";
+import type { LessonStatus } from "../../types/types";
+import { dateInputValue } from "../../logic/formatDate";
+import { allowedStatuses } from "../../logic/lessonValidation";
 
 interface LessonFormArgs {
   lesson?: Lesson; // undefined = nova vožnja
   candidates: Array<Candidate>;
   instructors: Array<Instructor>;
+  // predodabir pri zakazivanju s detalja kandidata
+  defaults?: { candidateId?: number };
   message?: string;
   errors?: Record<string, string>;
   isSubmitting?: boolean;
   cancelTo: string;
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
 }
+
+const statusLabels: Record<LessonStatus, string> = {
+  scheduled: "Zakazano",
+  completed: "Odrađeno",
+  cancelled: "Otkazano",
+};
 
 function field(name: string, errors: Record<string, string>) {
   const error = errors[name];
@@ -37,6 +47,7 @@ export default function LessonForm({
   lesson,
   candidates,
   instructors,
+  defaults,
   message,
   errors = {},
   isSubmitting = false,
@@ -44,6 +55,7 @@ export default function LessonForm({
   onSubmit,
 }: LessonFormArgs) {
   const duration = lesson?.durationMinutes ?? 90;
+  const currentStatus = lesson?.status ?? "scheduled";
 
   return (
     <form
@@ -69,7 +81,7 @@ export default function LessonForm({
           >
             <Select
               {...field("candidateId", errors)}
-              defaultValue={lesson?.candidateId ?? ""}
+              defaultValue={lesson?.candidateId ?? defaults?.candidateId ?? ""}
             >
               <option value="">Odaberite kandidata</option>
               {candidates.map((candidate) => (
@@ -169,15 +181,25 @@ export default function LessonForm({
           )}
         </fieldset>
 
+        {/* Nova vožnja uvijek kreće kao zakazana, pa polja nema.
+            Pri uređivanju se nude samo dopušteni prijelazi. */}
         {lesson && (
-          <FormField id="lesson-status" label="Status" error={errors.status}>
-            <Select
-              {...field("status", errors)}
-              defaultValue={lesson.status ?? "scheduled"}
-            >
-              <option value="scheduled">Zakazano</option>
-              <option value="completed">Odrađeno</option>
-              <option value="cancelled">Otkazano</option>
+          <FormField
+            id="lesson-status"
+            label="Status"
+            hint={
+              currentStatus === "scheduled"
+                ? undefined
+                : "Status odrađene ili otkazane vožnje više se ne mijenja."
+            }
+            error={errors.status}
+          >
+            <Select {...field("status", errors)} defaultValue={currentStatus}>
+              {allowedStatuses(currentStatus).map((value) => (
+                <option key={value} value={value}>
+                  {statusLabels[value]}
+                </option>
+              ))}
             </Select>
           </FormField>
         )}

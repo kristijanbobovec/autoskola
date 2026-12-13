@@ -7,11 +7,11 @@ import Button from "../components/Button";
 import FormField from "../components/form/FormField";
 import Input from "../components/form/Input";
 import { useAuth } from "../context/AuthContext";
-import { errorMessage } from "../utils/errorMessage";
+import { errorMessage } from "../logic/errorMessage";
 
 // Preusmjeravanje nakon prijave radi GuestRoute (natrag na state.from)
 export default function Login() {
-  const { login } = useAuth();
+  const { login, sessionExpired } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string>();
@@ -57,6 +57,9 @@ export default function Login() {
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
       >
+        {sessionExpired && !error && (
+          <Alert variant="info">Sesija je istekla, prijavite se ponovno.</Alert>
+        )}
         {error && <Alert variant="error">{error}</Alert>}
 
         <FormField id="login-email" label="E-pošta">

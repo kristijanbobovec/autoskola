@@ -7,15 +7,16 @@ import LoadingState from "../components/LoadingState";
 import RecordNotFound from "../components/RecordNotFound";
 import CategoryForm from "../components/categories/CategoryForm";
 import { useAuth } from "../context/AuthContext";
-import { useCategoriesData } from "../hooks/useCategoriesData";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { createCategory, updateCategory } from "../store/categoriesSlice";
-import { selectCategoryById } from "../store/categoriesSelectors";
+import { notify } from "../utils/notify";
 import {
   categoryFromForm,
   validateCategory,
   type CategoryErrors,
-} from "../utils/categoryValidation";
+} from "../logic/categoryValidation";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useCategoriesData } from "../hooks/useCategoriesData";
+import { selectCategoryById } from "../store/categoriesSelectors";
+import { createCategory, updateCategory } from "../store/categoriesSlice";
 
 interface CategoryFormPageArgs {
   mode: "create" | "edit";
@@ -28,10 +29,8 @@ export default function CategoryFormPage({ mode }: CategoryFormPageArgs) {
   const isEdit = mode === "edit";
 
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
   const { token } = useAuth();
-
-  // postojeće kategorije (ne dohvaća ponovno ako su u storeu)
+  const dispatch = useAppDispatch();
   const { status, error, retry } = useCategoriesData();
   const categories = useAppSelector((state) => state.categories.items);
   const category = useAppSelector((state) =>
@@ -60,7 +59,6 @@ export default function CategoryFormPage({ mode }: CategoryFormPageArgs) {
     if (Object.keys(validationErrors).length > 0) return;
 
     setIsSubmitting(true);
-    // POST ili PUT; store se ažurira odgovorom, popis se ne dohvaća ponovno
     const result = isEdit
       ? await dispatch(updateCategory({ id: categoryId, data: values, token }))
       : await dispatch(createCategory({ data: values, token }));
@@ -69,6 +67,7 @@ export default function CategoryFormPage({ mode }: CategoryFormPageArgs) {
       createCategory.fulfilled.match(result) ||
       updateCategory.fulfilled.match(result)
     ) {
+      notify.success("Kategorija je spremljena.");
       navigate(`/categories/${result.payload.id}`, { replace: true });
       return;
     }

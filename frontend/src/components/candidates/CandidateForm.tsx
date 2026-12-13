@@ -8,7 +8,7 @@ import Checkbox from "../form/Checkbox";
 import type { Candidate } from "../../types/Candidate";
 import type { Category } from "../../types/Category";
 import type { Instructor } from "../../types/Instructor";
-import { dateInputValue } from "../../utils/formatDate";
+import { dateInputValue } from "../../logic/formatDate";
 
 interface CandidateFormArgs {
   candidate?: Candidate; // undefined = novi kandidat
