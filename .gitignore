@@ -1,0 +1,22 @@
+# ovisnosti i build
+node_modules
+dist
+dist-ssr
+
+# varijable okruženja (u repozitorij ide samo .env.example)
+.env
+.env.local
+
+# predmemorija alata
+.vite
+
+# uređivači i operacijski sustav
+.idea
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.swp
+
+# Claude Code
+.claude
+CLAUDE.md
